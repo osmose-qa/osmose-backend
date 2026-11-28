@@ -240,6 +240,10 @@ def execc(conf, logger, analysers, options, osmosis_manager):
                     # analyse
                     if not options.skip_analyser:
                         with obj(analyser_conf, logger.sub()) as analyser_obj:
+                            if not analyser_obj.classs:
+                                logger.sub().warn("Analyser {0} does define any class, skip".format(analyser_name))
+                                continue
+
                             remote_timestamp = None
                             if not options.skip_frontend_check:
                                 url = modules.config.url_frontend_update + "control/status/%s/%s?%s" % (conf.country, analyser_name, 'objects=true' if resume else '')
