@@ -76,19 +76,19 @@ However, this should probably still conform to the typical format used for value
                                            "TMC" ),
                                  "service": ( "drive-through", ),
                                  "aerialway": ( "j-bar", "t-bar", ),
-                                 "surface": ( "concrete:plates", "concrete:lanes",
+                                 "surface": ( "concrete:plates", "concrete:lanes", "grass_paver:lanes",
                                             "paving_stones:20", "paving_stones:30", "paving_stones:50",
                                             "cobblestone:10", "cobblestone:20", "cobblestone:flattened"),
-                                 "amenity": ( "kick-scooter_parking" ),
-                                 "shop": ( "e-cigarette" ),
+                                 "amenity": ( "kick-scooter_parking", ),
+                                 "shop": ( "e-cigarette", ),
                                  "sport": ( "five-a-side", "jiu-jitsu", "pesäpallo", "shot-put" ),
-                                 "barrier": ( "full-height_turnstile" ),
-                                 "parking": ( "multi-storey" ),
-                                 "bicycle_parking": ( "two-tier" ),
-                                 "electrified": ( "ground-level_power_supply" ),
-                                 "religion": ( "self-realization_fellowship" ),
+                                 "barrier": ( "full-height_turnstile", ),
+                                 "parking": ( "multi-storey", ),
+                                 "bicycle_parking": ( "two-tier", ),
+                                 "electrified": ( "ground-level_power_supply", ),
+                                 "religion": ( "self-realization_fellowship", ),
                                  "man_made": ( "MDF", "piste:halfpipe" ),
-                                 "cuisine": ( "tex-mex" ),
+                                 "cuisine": ( "tex-mex", ),
                                 }
 
         self.allow_closed = { "area": ( "yes", "no", ),
@@ -167,6 +167,8 @@ class Test(TestPluginCommon):
                   {"leaf_cycle": ""},
                   {"wetland": ""},
                   {"random_key": ""},
+                  {"amenity": "kick-scooter"}, # only part of a whitelisted value
+                  {"cuisine": "tex-me"},
                  ]:
             self.check_err(a.node(None, t), t)
             self.check_err(a.way(None, t, None), t)
@@ -181,6 +183,9 @@ class Test(TestPluginCommon):
                   {"aerialway": "t-bar"},
                   {"sport": "athletics;jiu-jitsu;rugby_union;hockey;shot-put;long_jump"},
                   {"oneway": "yes"},
+                  {"surface": "grass_paver:lanes"},
+                  {"amenity": "kick-scooter_parking"},
+                  {"cuisine": "tex-mex"},
                  ]:
             assert not a.node(None, t), t
             assert not a.way(None, t, None), t
