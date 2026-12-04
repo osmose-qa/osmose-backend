@@ -39,6 +39,10 @@ class TagFix_Maxspeed(Plugin):
         'ar:urban': ['40', '60'],
         'ar:rural': ['110', '120'],
         'ar:motorway': ['100', '130'],
+        # Australian defaults vary by state and road, so do not check them
+        'au:rural': [],
+        'au:trunk': [],
+        'au:motorway': [],
         'be-bru:rural': ['70'],
         'be-bru:urban': ['30'],
         'be:motorway': ['120'],
@@ -123,7 +127,10 @@ class TagFix_Maxspeed(Plugin):
         if other_maxspeed is None or ':' not in other_maxspeed:
             return err
 
-        source_maxspeed = self.maxspeed_table.get(other_maxspeed.lower()) or self.maxspeed_table_default.get(other_maxspeed.split(':')[1])
+        # An empty list in maxspeed_table disables the check, so do not fall back to the default
+        source_maxspeed = self.maxspeed_table.get(other_maxspeed.lower())
+        if source_maxspeed is None:
+            source_maxspeed = self.maxspeed_table_default.get(other_maxspeed.split(':')[1])
         if not source_maxspeed or len(source_maxspeed) == 0:
             return err
 
@@ -148,6 +155,11 @@ class Test(TestPluginCommon):
         assert not a.way(None, {'highway': 'primary', 'maxspeed': '30', 'source:maxspeed': 'FR:urban'}, None)
         assert not a.way(None, {'highway': 'primary', 'maxspeed': '30', 'maxspeed:type': 'FR:urban'}, None)
         assert not a.way(None, {'highway': 'primary', 'maxspeed': 'none', 'source:maxspeed': 'DE:motorway'}, None)
+        assert not a.way(None, {'highway': 'primary', 'maxspeed': '100', 'maxspeed:type': 'AU:rural'}, None)
+        assert not a.way(None, {'highway': 'primary', 'maxspeed': '110', 'maxspeed:type': 'AU:rural'}, None)
+        assert not a.way(None, {'highway': 'trunk', 'maxspeed': '100', 'source:maxspeed': 'AU:trunk'}, None)
+        assert not a.way(None, {'highway': 'motorway', 'maxspeed': '110', 'source:maxspeed': 'AU:motorway'}, None)
+        assert not a.way(None, {'highway': 'motorway', 'maxspeed': '120', 'source:maxspeed': 'DE:motorway'}, None)
 
         self.check_err(a.way(None, {'highway': 'primary', 'maxspeed': '35', 'source:maxspeed': 'FR:urban'}, None))
         self.check_err(a.way(None, {'highway': 'primary', 'maxspeed': '35', 'maxspeed:type': 'FR:urban'}, None))
