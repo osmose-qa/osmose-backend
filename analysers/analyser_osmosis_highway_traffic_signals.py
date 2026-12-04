@@ -126,6 +126,8 @@ WHERE
     tags?'highway' AND
     tags->'highway' IN ('stop', 'give_way') AND
     (NOT nodes.tags?'direction' OR nodes.tags->'direction' NOT IN('backward', 'forward')) AND
+    (NOT nodes.tags?'give_way:direction' OR nodes.tags->'give_way:direction' NOT IN('backward', 'forward')) AND
+    (NOT nodes.tags?'stop:direction' OR nodes.tags->'stop:direction' NOT IN('backward', 'forward')) AND
     (NOT nodes.tags?'traffic_sign:direction' OR nodes.tags->'traffic_sign:direction' NOT IN('backward', 'forward')) AND
     NOT nodes.tags?'traffic_sign:forward' AND
     NOT nodes.tags?'traffic_sign:backward'
