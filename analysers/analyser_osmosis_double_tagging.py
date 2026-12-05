@@ -107,6 +107,12 @@ FROM
             {2}.tags->'amenity' = {3}.tags->'amenity' OR
             {2}.tags->'leisure' = {3}.tags->'leisure' OR
             {2}.tags->'building' = {3}.tags->'building'
+        ) AND
+        -- Different sports mean different objects, e.g. a running track around a soccer pitch
+        (
+            NOT {2}.tags?'sport' OR
+            NOT {3}.tags?'sport' OR
+            {2}.tags->'sport' = {3}.tags->'sport'
         )
 """
 
