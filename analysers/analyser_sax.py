@@ -461,6 +461,8 @@ class Analyser_Sax(Analyser):
                         raise Exception("class {0} already present as item {1}".format(cl, self._Err[cl]['item']))
                     self._Err[cl] = v
 
+        self.classs = self._Err
+
     ################################################################################
 
     def _load_output(self, change):

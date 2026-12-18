@@ -264,8 +264,6 @@ ANALYZE {0}.buildings;
 
     def __init__(self, config, logger = None):
         Analyser.__init__(self, config, logger)
-        self.classs = {}
-        self.classs_change = {}
         self.explain_sql = False
         self.typeMapping = {'N': self.node_full, 'W': self.way_full, 'R': self.relation_full}
         self.typeMapping_id_only = {'N': self.node, 'W': self.way, 'R': self.relation}
