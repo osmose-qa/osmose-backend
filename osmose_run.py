@@ -134,6 +134,11 @@ def issues_file_from_fromat(dst, format, bz2 = False, version = None, polygon_id
     return c(dst, version, polygon_id)
 
 
+def should_skip_analyser(analyser_obj):
+    """Whether the analyser declares a class map with no classes (Osmosis-based analysers only)."""
+    return hasattr(analyser_obj, "classs") and not analyser_obj.classs
+
+
 def execc(conf, logger, analysers, options, osmosis_manager):
     err_code = 0
 
@@ -240,7 +245,7 @@ def execc(conf, logger, analysers, options, osmosis_manager):
                     # analyse
                     if not options.skip_analyser:
                         with obj(analyser_conf, logger.sub()) as analyser_obj:
-                            if not analyser_obj.classs:
+                            if should_skip_analyser(analyser_obj):
                                 logger.sub().warn("Analyser {0} does define any class, skip".format(analyser_name))
                                 continue
 
@@ -523,6 +528,24 @@ def main(options):
 
     logger.log(logger.log_av_green+"end of analyses"+logger.log_ap)
     return err_code
+
+
+import unittest
+
+
+class TestAnalyserSkip(unittest.TestCase):
+    def test_skips_analyser_with_empty_class_map(self):
+        import types
+        self.assertTrue(should_skip_analyser(types.SimpleNamespace(classs = {})))
+
+    def test_keeps_analyser_with_classes(self):
+        import types
+        self.assertFalse(should_skip_analyser(types.SimpleNamespace(classs = {1: {"item": 1}})))
+
+    def test_keeps_analyser_without_class_map(self):
+        import types
+        # e.g. Analyser_Sax and Analyser_Merge_Dynamic analyse through plugins/sub-analysers
+        self.assertFalse(should_skip_analyser(types.SimpleNamespace(plugins = {})))
 
 
 if __name__ == "__main__":
