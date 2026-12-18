@@ -28,6 +28,8 @@ class Analyser:
         self.config = config
         self.logger = logger
         self.error_file = config.error_file
+        self.classs = {}
+        self.classs_change = {}
 
     def __enter__(self):
         self.open_error_file()

@@ -240,7 +240,7 @@ def execc(conf, logger, analysers, options, osmosis_manager):
                     # analyse
                     if not options.skip_analyser:
                         with obj(analyser_conf, logger.sub()) as analyser_obj:
-                            if not analyser_obj.classs:
+                            if not analyser_obj.classs and not analyser_obj.classs_change:
                                 logger.sub().warn("Analyser {0} does define any class, skip".format(analyser_name))
                                 continue
 

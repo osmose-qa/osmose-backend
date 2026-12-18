@@ -30,7 +30,9 @@ class Analyser_Merge_Dynamic(Analyser):
             classs.__init__(self, config, error_file, logger, *args)
 
         generatedClass = type("{0}_{1}".format(classs.__name__, subclass_name), (classs,), {"__init__": __init__})
-        self.analysers.append(generatedClass)
+        analyser_obj = generatedClass(self.config, self.error_file, self.logger)
+        self.analysers.append(analyser_obj)
+        self.classs = {**self.classs, **analyser_obj.classs}
 
     def __init__(self, config, logger = None):
         Analyser.__init__(self, config, logger)
@@ -38,7 +40,7 @@ class Analyser_Merge_Dynamic(Analyser):
 
     def analyser(self):
         for obj in self.analysers:
-            with obj(self.config, self.error_file,  self.logger) as analyser_obj:
+            with obj as analyser_obj:
                 # if not options.change or not xml_change:
                 analyser_obj.analyser()
                 # else:
@@ -46,7 +48,7 @@ class Analyser_Merge_Dynamic(Analyser):
 
     def timestamp(self):
         if self.analysers:
-            with self.analysers[0](self.config, self.error_file,  self.logger) as analyser_obj:
+            with self.analysers[0] as analyser_obj:
                 return analyser_obj.timestamp()
 
 
