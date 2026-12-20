@@ -1082,7 +1082,7 @@ class Load:
                     return
                 res = self.map(res)
                 geom = self.geomFunction(res['_geom'])
-                res = {k: v for k, v in res.items() if k not in ['_geom', 'geom', 'geometry']}
+                res = {k: v for k, v in res.items() if k not in ['_geom', 'geom', 'geometry', 'ogc_fid']}
                 if geom and geom[0] and geom[1]:
                     for k in res.keys():
                         try:
