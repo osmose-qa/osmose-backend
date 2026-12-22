@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Osmose\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2014-04-28 19:47+0200\n"
-"PO-Revision-Date: 2026-12-21 13:51+0000\n"
+"PO-Revision-Date: 2026-12-23 12:51+0000\n"
 "Last-Translator: Babos Gábor <gbab@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/osmose/backend/"
 "hu/>\n"
@@ -2455,7 +2455,7 @@ msgstr "Válassza szét a kereszteződés pontjait több különállóra."
 
 #: ../analysers/analyser_osmosis_roundabout_level.py:304
 msgid "Way through the roundabout without stopping."
-msgstr "Megszakítás nélkül átvezet egy vonal a körforgalmon."
+msgstr "A vonal megszakítás nélkül átvezet a körforgalmon."
 
 #: ../analysers/analyser_osmosis_roundabout_level.py:306
 msgid "Check if it is really a roundabout and cut the way."
