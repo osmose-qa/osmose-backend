@@ -20,7 +20,7 @@ msgstr ""
 "Project-Id-Version: Osmose\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2014-04-28 19:47+0200\n"
-"PO-Revision-Date: 2026-12-21 13:51+0000\n"
+"PO-Revision-Date: 2026-12-23 12:51+0000\n"
 "Last-Translator: maro21 <maro-21@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/osmose/backend/"
 "pl/>\n"
@@ -164,7 +164,7 @@ msgstr "Możliwe crossing=traffic_signals"
 #: ../analysers/analyser_osmosis_highway_link.py:132
 #: ../analysers/analyser_osmosis_highway_link.py:148
 msgid "Bad *_link highway"
-msgstr "Zła droga *_link"
+msgstr "Nieprawidłowa droga *_link"
 
 #: ../analysers/analyser_osmosis_highway_link.py:144
 msgid "Highway too long for a *_link"
@@ -333,11 +333,11 @@ msgstr "Ukończona budowa"
 
 #: ../plugins/Date.py:33
 msgid "Bad date format"
-msgstr "Zły format daty"
+msgstr "Nieprawidłowy format daty"
 
 #: ../plugins/Highway_Lanes.py:32
 msgid "Bad lanes value"
-msgstr "Zła wartość lanes"
+msgstr "Nieprawidłowa wartość lanes"
 
 #: ../plugins/Highway_Parking_Lane.py:37
 msgid "Bad parking:lane:[side]"
@@ -369,7 +369,7 @@ msgstr "Inicjał imienia bez odstępu przed nazwiskiem"
 
 #: ../plugins/Name_MisspelledWordByRegex.py:31
 msgid "Badly written word"
-msgstr "Źle napisane słowo"
+msgstr "Niepoprawnie zapisane słowo"
 
 #: ../plugins/Name_Multiple.py:35
 msgid "The name tag contains two names"
@@ -777,13 +777,13 @@ msgstr "Nieznana wartość tagu „turn:lanes”"
 
 #: ../plugins/Highway_Lanes.py:51
 msgid "Bad turn lanes order"
-msgstr "Zła kolejność pasów do skrętu"
+msgstr "Nieprawidłowa kolejność pasów do skrętu"
 
 #: ../plugins/Highway_Lanes.py:60
 msgid "Bad access lanes value, should not be an integer but a restriction"
 msgstr ""
-"Zła wartość dostępu tagu „*:lanes” – to powinny być wartości typu „yes”/„no"
-"”, a nie liczba"
+"Nieprawidłowa wartość dostępu tagu „*:lanes” – to powinny być wartości typu „"
+"yes”/„no”, a nie liczba"
 
 #: ../plugins/Highway_Lanes.py:65
 msgid "Turn lanes merge_to_* need an aside lane on good side"
@@ -1502,7 +1502,7 @@ msgstr "Niedozwolony znak w numerze telefonu"
 
 #: ../plugins/Phone.py:65
 msgid "Bad separator for multiple values"
-msgstr "Zły separator wielu wartości"
+msgstr "Nieprawidłowy separator wielu wartości"
 
 #: ../plugins/TagFix_Maxspeed.py:130
 #, python-brace-format
@@ -1778,6 +1778,9 @@ msgid ""
 "comes from the database \"Merimee Inventory of monuments\" in France by the\n"
 "Ministry of Culture."
 msgstr ""
+"W tym miejscu znajduje się zabytek, który nie został zaznaczony na mapie. "
+"Lista zabytków pochodzi z bazy danych „Inwentarz zabytków Merimee” "
+"prowadzonej we Francji przez Ministerstwo Kultury."
 
 #: ../analysers/analyser_merge_heritage_FR_merimee.py:38
 msgid ""
@@ -1840,6 +1843,8 @@ msgid ""
 "A relation that should be a closed polygon and it is not. An issue is\n"
 "reported at each end of open part."
 msgstr ""
+"Relacja, która powinna być zamkniętym wielokątem, a nie jest. Błąd wskazano "
+"w każdym z końców otwartego fragmentu."
 
 #: ../analysers/analyser_osmosis_relation_open.py:87
 #, python-brace-format
@@ -1901,6 +1906,7 @@ msgid ""
 "The admin_centre `population` is greater than the relation\n"
 "`population`."
 msgstr ""
+"Liczba ludności (`population`) w `admin_centre` jest większa niż w relacji."
 
 #: ../analysers/analyser_osmosis_building_geodesie_FR.py:107
 msgid ""
@@ -1963,6 +1969,8 @@ msgid ""
 "An entity must be present only once, remove one and eventually merge\n"
 "the tags."
 msgstr ""
+"Dana encja może wystąpić tylko raz. Usuń jedną z nich, a następnie połącz "
+"tagi."
 
 #: ../analysers/analyser_osmosis_double_tagging.py:127
 msgid ""
@@ -2025,12 +2033,15 @@ msgid ""
 "Connect the `cycleway` to the road, even with a little virtual\n"
 "path."
 msgstr ""
+"Połącz `cycleway` z drogą, nawet za pomocą krótkiego wirtualnego odcinka."
 
 #: ../analysers/analyser_osmosis_highway_deadend.py:435
 msgid ""
 "Highway from `motorway` to `tertiary` are important ways. They should\n"
 "lead to somewhere and in particular to a network of minor roads."
 msgstr ""
+"Drogi o kategoriach od `motorway` do `tertiary` są drogami ważnymi. Powinny "
+"one dokądś prowadzić, a w szczególności do sieci dróg lokalnych."
 
 #: ../analysers/analyser_osmosis_highway_deadend.py:438
 msgid "Review the classification of road or draw the local road network."
@@ -2102,6 +2113,8 @@ msgid ""
 "The length of the bridge makes it deserve a more detailed tag than\n"
 "`bridge=yes`."
 msgstr ""
+"Ze względu na swoją długość most ten zasługuje na bardziej szczegółowy tag "
+"niż `bridge=yes`."
 
 #: ../analysers/analyser_osmosis_highway_vs_building.py:461
 msgid ""
@@ -2118,6 +2131,8 @@ msgid ""
 "When importing layer of water from cadastre, the tag water pools have\n"
 "not been corrected."
 msgstr ""
+"Podczas importu warstwy wód z katastru, tagi zbiorników wodnych nie zostały "
+"poprawione."
 
 #: ../analysers/analyser_osmosis_natural_swimming-pool.py:95
 msgid ""
@@ -2245,6 +2260,8 @@ msgid ""
 "The geometry of the inner of the multipolygon is duplicated. One in\n"
 "relation without tag and another with tags not part of the relation."
 msgstr ""
+"Geometria wnętrza multipolygonu została zduplikowana. Jedna kopia należy do "
+"relacji bez tagu, a druga zawiera tagi, które nie należą do tej relacji."
 
 #: ../analysers/analyser_osmosis_relation_multipolygon.py:211
 msgid ""
@@ -2299,7 +2316,7 @@ msgstr ""
 msgid ""
 "The shape of the paths described by the way does not correspond to the\n"
 "restriction."
-msgstr ""
+msgstr "Kształt ścieżek wyznaczonych przez tę linię nie odpowiada ograniczeniu."
 
 #: ../analysers/analyser_osmosis_roundabout_level.py:270
 msgid ""
@@ -2394,6 +2411,11 @@ msgid ""
 "Ensure the traffic on the roundabout has right of way. If not, use "
 "`junction=circular` instead."
 msgstr ""
+"Upewnij się, że jest to rondo, korzystając ze zdjęć lotniczych satelitarnych "
+"lub po wizycie na miejscu.\n"
+"\n"
+"Upewnij się, że ruch na rondzie ma pierwszeństwo przejazdu. Jeśli nie, użyj "
+"zamiast tego tagu `junction=circular`."
 
 #: ../analysers/analyser_osmosis_roundabout_reverse.py:51
 #: ../plugins/TagFix_MultipleTag.py:48
@@ -2457,6 +2479,9 @@ msgid ""
 "* Rue du Général de Gaules ==> Rue du Général de Gaulle\n"
 "* Mac Donald ==> McDonald's"
 msgstr ""
+"* Rue Piere Curie ==> Rue Pierre Curie\n"
+"* Rue du Général de Gaules ==> Rue du Général de Gaulle\n"
+"* Mac Donald ==> McDonald's"
 
 #: ../analysers/analyser_osmosis_tag_typo.py:136
 msgid "The tag is misspelled. Detection is based on statistics."
@@ -2557,6 +2582,8 @@ msgstr ""
 #: ../plugins/Highway_Lanes.py:45
 msgid "You can not set opposite lanes data on a one way."
 msgstr ""
+"Na drodze jednokierunkowej nie można ustawiać danych dotyczących "
+"przeciwległych pasów ruchu."
 
 #: ../plugins/Highway_Lanes.py:53
 msgid "Right must be on the right and left on the left."
@@ -2658,6 +2685,7 @@ msgid ""
 "Change the character into a punctuation mark or something else more\n"
 "appropriate."
 msgstr ""
+"Zmień ten znak na znak interpunkcyjny lub coś innego, bardziej odpowiedniego."
 
 #: ../plugins/Name_UpperCaseNumber.py:35
 msgid "Number written in capital letters: \"N°\" in place of \"n°\"."
@@ -2719,6 +2747,8 @@ msgid ""
 "These errors require a good command of your editing tool. Some\n"
 "corrections are not necessarily intuitive."
 msgstr ""
+"Te błędy wymagają dobrej znajomości używanego narzędzia do edycji. Niektóre "
+"poprawki niekoniecznie są intuicyjne."
 
 #: ../plugins/Structural_DuplicateNodes.py:52
 msgid ""
@@ -2796,6 +2826,8 @@ msgid ""
 "The tag contains two values (separated by ';') which are very\n"
 "similar."
 msgstr ""
+"Tag zawiera dwie wartości (oddzielone znakiem „;”), które są do siebie "
+"bardzo podobne."
 
 #: ../plugins/TagFix_DuplicateValue.py:38
 msgid "Delete one value."
@@ -2931,6 +2963,9 @@ msgid ""
 "Spaces must not be replaced by underscore but be like in the name of\n"
 "the article. Same for accented letters. Letter must be readable."
 msgstr ""
+"Spacji nie należy zastępować znakami podkreślenia; powinny one wyglądać tak "
+"samo, jak w nazwie artykułu. To samo dotyczy liter ze znakami diakrytycznymi "
+"– litery muszą być czytelne."
 
 #: ../plugins/TagFix_Wikipedia.py:75
 msgid ""
@@ -2944,6 +2979,8 @@ msgid ""
 "`highway=road` has been used, choose a correct value, such as\n"
 "`highway=unclassified`."
 msgstr ""
+"Użyto `highway=road`. Określ kategorię drogi "
+"(primary|secondary|tertiary|unclassified|...)."
 
 #: ../plugins/TagRemove_FR.py:35
 msgid "`designation=*` is a United Kingdom-specific tag."
@@ -3018,12 +3055,16 @@ msgid ""
 "Map the corresponding object if the imagery is up-to-date and object "
 "detection is correct."
 msgstr ""
+"Zmapuj odpowiedni obiekt, jeśli zdjęcia lotnicze lub satelitarne są "
+"aktualne, a wykrycie obiektu jest poprawne."
 
 #: ../analysers/analyser_merge_traffic_signs.py:85
 msgid ""
 "Add the appropriate highway tagging if the imagery is up-to-date and sign "
 "detection is correct."
 msgstr ""
+"Dodaj odpowiedni tag `highway`, jeśli zdjęcia lotnicze lub satelitarne są "
+"aktualne, a rozpoznawanie znaków drogowych przebiegło poprawnie."
 
 #: ../analysers/analyser_osmosis_highway_vs_building.py:453
 msgid ""
@@ -3114,7 +3155,7 @@ msgstr "Przecinające się granice."
 
 #: ../analysers/analyser_osmosis_boundary_intersect.py:102
 msgid "The borders are part of relations which normally form a loop."
-msgstr ""
+msgstr "Granice stanowią część relacji, które zazwyczaj tworzą pętlę."
 
 #: ../analysers/analyser_osmosis_boundary_relation.py:140
 msgid ""
@@ -3217,12 +3258,16 @@ msgid ""
 "The object is missing any tag which defines what kind of feature it is. This "
 "is unexpected for something tagged with `area=yes`."
 msgstr ""
+"Obiektowi brakuje jakiegokolwiek znacznika określającego jego rodzaj. Jest "
+"to nieoczekiwane w przypadku elementu oznaczonego tagiem `area=yes`."
 
 #: ../plugins/TagFix_Area.py:36
 msgid ""
 "Add a top level tag to state what this feature is. Considered acceptable "
 "`area=yes` features are:"
 msgstr ""
+"Dodaj znacznik najwyższego poziomu określający, czym jest dany obiekt. Za "
+"dopuszczalne obiekty z tagiem `area=yes` uznaje się:"
 
 #: ../plugins/TagFix_Area.py:38 ../plugins/TagFix_MultipleTag.py:43
 msgid ""
@@ -3238,7 +3283,7 @@ msgstr "Zbędny tag „area=no”"
 
 #: ../plugins/TagFix_Area.py:42
 msgid "This feature is already implicitly not an area."
-msgstr "Ta funkcja już domyślnie nie jest obszarem."
+msgstr "Ten obiekt już domyślnie nie jest obszarem."
 
 #: ../plugins/TagFix_MultipleTag.py:39
 msgid ""
@@ -3251,6 +3296,9 @@ msgid ""
 "Add a top level tag to state what this feature is. Considered top level tags "
 "are (with derived `disused:`, `abandoned:` and `historic:` variants):"
 msgstr ""
+"Dodaj tag najwyższego poziomu, aby określić, czym jest ten obiekt. Za tagi "
+"najwyższego poziomu uznaje się (wraz z pochodnymi wariantami `disused:`, "
+"`abandoned:`, `historic:` i `was:`):"
 
 #: ../plugins/TagFix_MultipleTag2.py:23
 msgid "The relation is missing a `type` tag to define what it represents."
@@ -3360,7 +3408,7 @@ msgstr ""
 #: ../plugins/Number.py:133
 #, python-format, python-brace-format
 msgid "`height={0}` is really tall, consider changing to `ele=*`"
-msgstr ""
+msgstr "`height={0}` ma bardzo dużą wartość; rozważ zmianę na `ele=*`"
 
 #: ../plugins/TagFix_BadValue.py:35
 msgid ""
@@ -3369,18 +3417,18 @@ msgid ""
 " (lowercase alphanumeric characters with no spaces). It's most likely not an "
 "expected tagging."
 msgstr ""
-"Ta cecha jest otagowana wartością, która nie pasuje do typowego formatu "
-"używanego dla znaczników o odrębnych wartościach\n"
-"(małe znaki alfanumeryczne bez spacji). Najprawdopodobniej nie jest to "
-"oczekiwane tagowanie."
+"Ten obiekt jest otagowany wartością, która nie odpowiada typowemu formatowi "
+"stosowanemu w przypadku tagów o unikalnych wartościach (małe znaki "
+"alfanumeryczne bez spacji). Najprawdopodobniej nie jest to oczekiwane "
+"tagowanie."
 
 #: ../plugins/TagFix_BadValue.py:37
 msgid ""
 "Check the value of the tag in question and update the tagging to reflect "
 "what this feature is."
 msgstr ""
-"Sprawdź wartość danego znacznika i zaktualizuj tagowanie, aby odzwierciedlić "
-"tę funkcję."
+"Sprawdź wartość tego tagu i zaktualizuj tagi, tak aby odzwierciedlały, czym "
+"jest ten obiekt."
 
 #: ../plugins/TagFix_BadValue.py:39
 msgid ""
@@ -3467,6 +3515,8 @@ msgid ""
 "The feature is tagged with an uncommonly high or low numeric value for\n"
 "the specified tag."
 msgstr ""
+"Obiekt jest otagowany nietypowo wysoką lub niską wartością liczbową dla "
+"określonego znacznika."
 
 #: ../plugins/Number.py:47 ../plugins/Number.py:55
 msgid ""
@@ -3619,12 +3669,17 @@ msgid ""
 "a\n"
 "tag `dispensing=yes` in addition to `amenity=pharmacy`."
 msgstr ""
+"Wszystkie apteki w tym kraju prowadzą sprzedaż na podstawie recept "
+"wystawionych przez lekarza. Wymaga to dodania tagu `dispensing=yes` obok "
+"tagu `amenity=pharmacy`."
 
 #: ../plugins/TagFix_Pharmacy.py:40
 msgid ""
 "Chemist shops (\"parapharmacie\" in French) do not fall into this\n"
 "classification. They do not have a specific tag for the moment."
 msgstr ""
+"Sklepy typu „parapharmacie” (odpowiednik drogerii aptecznych) nie mieszczą "
+"się w tej klasyfikacji. Na razie nie mają one przypisanego konkretnego tagu."
 
 #: ../plugins/Highway_Parking_Lane.py:39
 msgid ""
@@ -4212,7 +4267,7 @@ msgstr ""
 
 #: ../plugins/Cuisine_Guess.py:36
 msgid "Possible mistake or lack of precision of `cuisine` value"
-msgstr ""
+msgstr "Możliwy błąd lub niedokładność wartości `cuisine`"
 
 #: ../plugins/Cuisine_Guess.py:39
 msgid "Suggestion of `cuisine` value"
@@ -4556,7 +4611,7 @@ msgstr ""
 
 #: ../plugins/ConditionalRestrictions.py:49
 msgid "Bad conditional restriction"
-msgstr "Złe ograniczenie warunkowe"
+msgstr "Nieprawidłowe ograniczenie warunkowe"
 
 #: ../plugins/ConditionalRestrictions.py:50
 msgid ""
@@ -4580,6 +4635,8 @@ msgstr ""
 #: ../plugins/ConditionalRestrictions.py:66
 msgid "Other tags might need to be updated too to reflect the new situation."
 msgstr ""
+"Być może trzeba będzie zaktualizować również inne tagi, aby odzwierciedlały "
+"nową sytuację."
 
 #: ../plugins/ConditionalRestrictions.py:106
 #: ../plugins/ConditionalRestrictions.py:129
@@ -4661,7 +4718,7 @@ msgstr "Znacznik używa nieoczekiwanej jednostki."
 msgid ""
 "Check that you have used the correct unit and a supported abbreviation of "
 "the unit."
-msgstr ""
+msgstr "Sprawdź, czy użyto właściwej jednostki oraz jej obsługiwanego skrótu."
 
 #: ../plugins/Highway_Sides.py:31
 msgid "Conflicting tags for sides of the way"
@@ -4694,6 +4751,10 @@ msgid ""
 "changes at a crossroads, if this is the case, split the street and set the\n"
 "proper names of both parts."
 msgstr ""
+"* Jeśli nazwa się powtarza, usuń jedną z nich.\n"
+"* W przeciwnym razie konieczne będzie przeprowadzenie weryfikacji: sprawdź, "
+"czy jest to ulica, której nazwa zmienia się na skrzyżowaniu; jeśli tak, "
+"podziel ulicę i nadaj obu częściom odpowiednie nazwy."
 
 #: ../analysers/analyser_merge_bicycle_parking_ES_madrid.py:31
 #: ../analysers/analyser_merge_bicycle_parking_FR_brest.py:30
@@ -4826,6 +4887,9 @@ msgid ""
 "and does not appear to have a main feature key.\n"
 "For the majority of buildings this should be tagged with `addr:housenumber`."
 msgstr ""
+"Ten budynek jest otagowany nazwą składającą się wyłącznie z cyfr i wydaje "
+"się, że nie ma głównego klucza obiektu. W przypadku większości budynków "
+"należy użyć tagu `addr:housenumber`."
 
 #: ../plugins/Name_ShouldBeHousenumber.py:37
 msgid ""
@@ -4932,6 +4996,8 @@ msgstr "Niesprecyzowana wartość"
 msgid ""
 "The value of the tag is very unspecific. Replace it by a meaningful value."
 msgstr ""
+"Wartość tego tagu jest bardzo niekonkretna. Należy ją zastąpić wartością o "
+"konkretnym znaczeniu."
 
 #: ../plugins/Highway_Parking_Lane.py:46
 msgid ""
@@ -5016,7 +5082,7 @@ msgstr ""
 
 #: ../plugins/Name_PoorlyWrittenWayType.py:49
 msgid "Badly written way name"
-msgstr "Źle napisana nazwa trasy"
+msgstr "Niepoprawnie zapisana nazwa trasy"
 
 #: ../plugins/Name_PoorlyWrittenWayType.py:51
 msgid ""
@@ -5029,6 +5095,8 @@ msgid ""
 "Write the name without any abbreviations and make sure the first letter is "
 "upper case."
 msgstr ""
+"Podaj nazwę bez żadnych skrótów i upewnij się, że pierwsza litera jest "
+"wielka."
 
 #: ../analysers/analyser_osmosis_indoor.py:193 ../plugins/indoor.py:23
 #: ../plugins/indoor.py:120 ../plugins/indoor.py:206
@@ -5050,6 +5118,8 @@ msgid ""
 "Each indoor feature should be connected to another indoor feature or to some "
 "footpath so people can actually go to them."
 msgstr ""
+"Każdy obiekt wewnątrz budynku powinien być połączony z innym obiektem "
+"wewnątrz budynku lub z jakąś ścieżką, aby ludzie mogli do niego dotrzeć."
 
 #: ../analysers/analyser_osmosis_powerline.py:689
 msgid ""
@@ -5079,12 +5149,12 @@ msgstr "`{0}` jest bardziej powszechne niż `{1}`, czy`{1}` to literówka?"
 
 #: ../plugins/Colour.py:21
 msgid "Bad colour name"
-msgstr "Zła nazwa koloru"
+msgstr "Nieprawidłowa nazwa koloru"
 
 #: ../plugins/Colour.py:233 ../plugins/Colour.py:466 ../plugins/Colour.py:671
 #, python-brace-format
 msgid "Unknown or invalid colour in tag ''{0}''"
-msgstr ""
+msgstr "Nieznany lub nieprawidłowy kolor w tagu „{0}”"
 
 #: ../plugins/TagFix_DuplicateValue.py:40
 msgid ""
@@ -5138,6 +5208,7 @@ msgstr ""
 msgid ""
 "A relation whose members (eventually) refer back to itself is rarely correct."
 msgstr ""
+"Relacja, której elementy odnoszą się do niej samej, rzadko bywa poprawna."
 
 #: ../analysers/analyser_osmosis_building_in_polygon.py:69
 msgid "Building on agricultural land"
@@ -5268,7 +5339,7 @@ msgstr ""
 
 #: ../plugins/Highway_Parking_Lane.py:101
 msgid "parking:[side]:* without parking:[side] value"
-msgstr ""
+msgstr "parking:[side]:* bez tagu parking:[side]"
 
 #: ../plugins/Highway_Parking_Lane.py:103
 msgid ""
@@ -5313,7 +5384,7 @@ msgstr ""
 #: ../plugins/Highway_Parking_Lane.py:134
 #, python-brace-format
 msgid "Bad parking:[side]:{0} value"
-msgstr ""
+msgstr "Nieprawidłowa wartość parking:[side]:{0}"
 
 #: ../plugins/TagWatchFrViPofm.py:71
 msgid "Simple and frequent errors, can be updated by anyone on the wiki."
@@ -5352,6 +5423,8 @@ msgstr ""
 #, python-brace-format
 msgid "{0} colour code should start with '#' followed by 3 or 6 hex digits"
 msgstr ""
+"Kod koloru {0} powinien zaczynać się od znaku „#”, po którym następują 3 lub "
+"6 cyfr szesnastkowych"
 
 #: ../plugins/TagFix_MultipleTag2.py:34
 msgid ""
@@ -5379,6 +5452,8 @@ msgid ""
 "A barrier is blocking a major highway. Typically, major highways (`tertiary` "
 "and above) are meant for passing traffic."
 msgstr ""
+"Bariera blokuje główną drogę. Zazwyczaj główne drogi (kategorii `tertiary` i "
+"wyższych) służą do obsługi ruchu tranzytowego."
 
 #: ../analysers/analyser_osmosis_highway_area_access.py:189
 msgid ""
@@ -5566,7 +5641,7 @@ msgstr ""
 
 #: ../plugins/ConditionalRestrictions.py:71
 msgid "Repeated condition in conditional restriction"
-msgstr ""
+msgstr "Powtórzony warunek w ograniczeniu warunkowym"
 
 #: ../plugins/ConditionalRestrictions.py:72
 msgid ""
@@ -5613,6 +5688,8 @@ msgid ""
 "Sharp angles on a railway are suspicious. Maybe a node was accidentally "
 "dragged?"
 msgstr ""
+"Ostre kąty na linii kolejowej są podejrzane. Może przypadkowo przeciągnięto "
+"jakiś węzeł?"
 
 #: ../analysers/analyser_osmosis_way_angle.py:96
 #: ../analysers/analyser_osmosis_way_approximate.py:174
@@ -5673,6 +5750,12 @@ msgid ""
 "Warning: information sources can be contradictory in time or with spatial "
 "offset."
 msgstr ""
+"Obiektowi może brakować znacznika, takiego jak `tunnel=*`, `bridge=*`, "
+"`covered=*` lub `ford=*`.\n"
+"Jeśli droga lub linia kolejowa przecina budynek, rozważ dodanie do niego "
+"znacznika `layer=*`.\n"
+"Ostrzeżenie: źródła informacji mogą być ze sobą sprzeczne pod względem czasu "
+"lub przesunięcia przestrzennego."
 
 #: ../plugins/Administrative_INSEE_Name.py:48
 msgid ""
@@ -5735,11 +5818,13 @@ msgid ""
 "Strip the tracking parameter from the URL. Verify that the URL still works "
 "afterwards."
 msgstr ""
+"Usuń parametr śledzący z adresu URL. Sprawdź, czy po tej operacji adres URL "
+"nadal działa."
 
 #: ../plugins/Website.py:89
 #, python-brace-format
 msgid "Bad URL in `{0}`: {1}"
-msgstr ""
+msgstr "Niepoprawny URL w `{0}`: {1}"
 
 #: ../plugins/Website.py:97
 #, python-brace-format
@@ -5805,7 +5890,7 @@ msgstr ""
 
 #: ../analysers/analyser_osmosis_relation_duplicate_member.py:66
 msgid "Remove the duplicate members until only unique members remain."
-msgstr ""
+msgstr "Usuń zduplikowane elementy, aż pozostaną tylko elementy unikalne."
 
 #: ../analysers/analyser_osmosis_relation_route_access.py:110
 #, python-brace-format
@@ -5828,6 +5913,8 @@ msgid ""
 "The conditional tag has the same value as the same tag without the "
 "conditional restriction."
 msgstr ""
+"Tag warunkowy ma taką samą wartość jak ten sam tag bez ograniczenia "
+"warunkowego."
 
 #: ../plugins/ConditionalRestrictions.py:82
 msgid ""
@@ -5841,11 +5928,13 @@ msgid ""
 "`bicycle=yes` together with `bicycle:conditional = yes @ (12:00-24:00)` "
 "means the same as just `bicycle=yes`."
 msgstr ""
+"`bicycle=yes` razem z `bicycle:conditional = yes @ (12:00-24:00)` oznacza to "
+"samo, co samo `bicycle=yes`."
 
 #: ../plugins/ConditionalRestrictions.py:224
 #, python-brace-format
 msgid "Tag `{0}` has the same value as `{1}`, without restrictions"
-msgstr ""
+msgstr "Tag `{0}` ma taką samą wartość jak `{1}`, bez żadnych ograniczeń"
 
 #: ../plugins/Highway_Lanes.py:258 ../plugins/Highway_Lanes.py:265
 #, python-brace-format
@@ -5940,6 +6029,8 @@ msgid ""
 "A bridge or tunnel is usually not connected to regular highways except at "
 "the end points."
 msgstr ""
+"Most lub tunel zazwyczaj nie jest połączony ze zwykłymi drogami, z wyjątkiem "
+"punktów końcowych."
 
 #: ../analysers/analyser_osmosis_highway_tunnel_bridge.py:184
 msgid ""
@@ -5989,6 +6080,14 @@ msgid ""
 "See [parking](https://wiki.openstreetmap.org/wiki/Key:parking) tag on the "
 "wiki."
 msgstr ""
+"Do tego parkingu powinna prowadzić droga (obiekt typu `highway`), aby "
+"umożliwić poprawne wyznaczanie trasy. Dodaj drogę lub sprawdź, czy wartość "
+"tagu `parking=*` jest właściwa. Jeśli jest to parking obok jezdni "
+"(`parking=street_side`), pas na jezdni (`parking=lane`) lub inny rodzaj "
+"parkingu, dodaj odpowiednie tagi.\n"
+"\n"
+"Więcej informacji znajdziesz na stronie wiki dotyczącej znacznika [parking]"
+"(https://wiki.openstreetmap.org/wiki/Key:parking)."
 
 #: ../analysers/analyser_osmosis_powerline.py:668
 msgid "Unfinished power transmission line"
@@ -6009,12 +6108,12 @@ msgstr "Nazwa prawdopodobnie zapisana z błędem"
 #: ../analysers/analyser_osmosis_soundex.py:238
 msgid ""
 "A name \"sounds\" similar to that of another but is not spelled the same way."
-msgstr ""
+msgstr "Nazwa brzmi podobnie do innej, ale pisze się ją inaczej."
 
 #: ../analysers/analyser_osmosis_soundex.py:274
 #, python-brace-format
 msgid "{0} 'sounds' similar to {1} but is spelled differently"
-msgstr ""
+msgstr "{0} brzmi podobnie do {1}, ale pisze się je inaczej"
 
 #: ../plugins/Bicycle.py:27 ../plugins/Bicycle.py:225
 #, python-brace-format
@@ -6075,7 +6174,7 @@ msgstr "Sprawdź klucz i popraw go."
 
 #: ../plugins/TagFix_BadKey.py:40
 msgid "There are certainly false positives."
-msgstr ""
+msgstr "Z pewnością zdarzą się fałszywe alarmy."
 
 #: ../plugins/TagFix_BadKey.py:42 ../plugins/TagFix_BadKey.py:45
 msgid "Key with uncommon character"
@@ -6123,7 +6222,7 @@ msgstr "Sprzeczne cechy drzewa"
 
 #: ../plugins/TagFix_Tree.py:60
 msgid "The leaf type and/or leaf cycle does not match with the species."
-msgstr ""
+msgstr "Wartość „leaf_type” lub „leaf_cycle” nie odpowiada danemu gatunkowi."
 
 #: ../plugins/TagFix_Tree.py:62
 msgid "Verify that the species is correct, before adding the leaf properties."
@@ -6136,7 +6235,7 @@ msgstr "Sprzeczność między `{0}` a `{1}`"
 
 #: ../plugins/TagFix_ZawgyiBurmese.py:41
 msgid "Value contains Zawgyi-encoded Burmese characters"
-msgstr ""
+msgstr "Wartość zawiera znaki birmańskie zakodowane w standardzie Zawgyi"
 
 #: ../plugins/TagFix_ZawgyiBurmese.py:43
 msgid ""
@@ -6155,6 +6254,10 @@ msgid ""
 "One_feature,_one_OSM_element),\n"
 "these should be mapped as two separate objects."
 msgstr ""
+"Ten element zawiera dwa tagi, które reprezentują różne obiekty. Zgodnie z "
+"zasadą [Jeden obiekt, jeden element OSM](https://wiki.openstreetmap.org/wiki/"
+"Pl:Jeden_obiekt,_jeden_element_OSM) należy je nanieść na mapę jako dwa "
+"odrębne elementy."
 
 #: ../plugins/TagWatchFrViPofm.py:98 ../plugins/TagWatchFrViPofm.py:109
 #, python-brace-format
@@ -6327,7 +6430,7 @@ msgstr ""
 
 #: ../plugins/TagFix_Maxspeed_AT.py:115
 msgid "Speed limit and type mismatch"
-msgstr ""
+msgstr "Niezgodność ograniczenia prędkości i typu"
 
 #: ../plugins/TagFix_Maxspeed_AT.py:117
 msgid ""
