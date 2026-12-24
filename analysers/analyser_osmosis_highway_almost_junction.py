@@ -79,6 +79,7 @@ FROM
     ST_DWithin(way_ends.geom, highways.linestring_proj, 10) AND
     highways.id != way_ends.id AND
     NOT way_ends.nodes && highways.nodes AND -- not connected, even in other place than nid
+    NOT highways.is_construction AND
     NOT highways.tags ?| ARRAY ['tunnel', 'bridge']
   LEFT JOIN highways AS h2 ON
     h2.linestring && highways.linestring AND
