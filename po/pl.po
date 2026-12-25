@@ -20,7 +20,7 @@ msgstr ""
 "Project-Id-Version: Osmose\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2014-04-28 19:47+0200\n"
-"PO-Revision-Date: 2026-12-24 15:29+0000\n"
+"PO-Revision-Date: 2026-12-26 12:05+0000\n"
 "Last-Translator: maro21 <maro-21@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/osmose/backend/"
 "pl/>\n"
@@ -914,7 +914,7 @@ msgstr "Użyj tagu construction do „{0}”"
 #: ../plugins/TagFix_Note_Lang_fr.py:124 ../plugins/TagFix_Note_Lang_fr.py:127
 #, python-format, python-brace-format
 msgid "\"{0}\" can be set in specific tag"
-msgstr "„{0}” może zostać zastąpiony przez dokładniejszy tag"
+msgstr "„{0}” można zastąpić dokładniejszym tagiem"
 
 #: ../analysers/analyser_osmosis_relation_associatedStreet.py:634
 msgid "Member without addr:housenumber nor addr:housename"
@@ -1300,7 +1300,7 @@ msgstr "Litera z alfabetu arabskiego w nazwie po persku"
 #: ../plugins/Name_MisspelledWordByRegex_Lang_fa.py:253
 #, python-brace-format
 msgid "In Farsi, the Arabic letter `{0}` should be replaced by `{1}`."
-msgstr "W perskim arabska litera '{0}' powinna być zastąpiona przez '{1}'"
+msgstr "W perskim, arabską literę `{0}` należy zastąpić przez `{1}`"
 
 #: ../plugins/Colour.py:20
 msgid "Colour code should start with '#' followed by 3 or 6 digits"
@@ -2219,6 +2219,8 @@ msgid ""
 "There is only a part of the required tag `addr:*=*`. They do not\n"
 "provide a consistent address."
 msgstr ""
+"Obecna jest tylko część wymaganych tagów `addr:*=*`. Nie zapewniają one "
+"spójnego adresu."
 
 #: ../analysers/analyser_osmosis_relation_associatedStreet.py:624
 msgid "The street is not present in relation with the role `street`."
@@ -2708,7 +2710,7 @@ msgstr ""
 
 #: ../plugins/Name_UpperCaseNumber.py:35
 msgid "Number written in capital letters: \"N°\" in place of \"n°\"."
-msgstr ""
+msgstr "Liczba zapisana wielkimi literami: „N°” zamiast „n°”."
 
 #: ../plugins/Phone.py:57
 msgid "Local short code can not be internationalized"
@@ -3643,7 +3645,7 @@ msgstr ""
 #: ../plugins/TagFix_Note_Lang_fr.py:94 ../plugins/TagFix_Note_Lang_fr.py:98
 #, python-format, python-brace-format
 msgid "note tag needs FIXME: \"{0}\""
-msgstr "Znacznik note powinien zostać zastąpiony znacznikiem FIXME: „{0}”"
+msgstr "Tag `note` należy zastąpić tagiem `fixme`: „{0}”"
 
 #: ../plugins/TagFix_Note_Lang_fr.py:104
 #, python-format, python-brace-format
@@ -4316,6 +4318,9 @@ msgid ""
 "The end of a `highway=cycleway` must be connected to the rest of the\n"
 "road network to ensure continuity, especially for routes planner."
 msgstr ""
+"Koniec odcinka oznaczonego jako `highway=cycleway` musi być połączony z "
+"pozostałą częścią sieci drogowej, aby zapewnić ciągłość – ma to szczególne "
+"znaczenie dla narzędzi planowania tras."
 
 #: ../analysers/analyser_merge_cemetery_FR.py:31
 msgid "Cemetery not integrated"
@@ -4451,6 +4456,8 @@ msgstr ""
 msgid ""
 "parking:condition:[side] should be mapped on separately mapped parking area"
 msgstr ""
+"parking:condition:[side] należy zmapować na oddzielnie wyznaczonym obszarze "
+"parkingu"
 
 #: ../plugins/Highway_Parking_Lane.py:70
 msgid ""
@@ -4483,7 +4490,7 @@ msgstr "Toalety {0}, aktualizacja"
 
 #: ../plugins/TagFix_Brand.py:41
 msgid "Operator can be completed with operator:wikidata"
-msgstr "Operator może zostać uzupełniony znacznikiem operator:wikidata"
+msgstr "Tag `operator` można uzupełnić tagiem `operator:wikidata`"
 
 #: ../plugins/TagFix_Brand.py:43
 msgid ""
@@ -4667,6 +4674,8 @@ msgid ""
 "This conditional was only valid up to a date in the past. It can likely be "
 "removed."
 msgstr ""
+"Ten warunek obowiązywał tylko do pewnej daty w przeszłości. Prawdopodobnie "
+"można go usunąć."
 
 #: ../plugins/ConditionalRestrictions.py:66
 msgid "Other tags might need to be updated too to reflect the new situation."
@@ -4683,7 +4692,7 @@ msgstr "Brakuje znaku `@` w „{0}”"
 #: ../plugins/ConditionalRestrictions.py:121
 #, python-brace-format
 msgid "Missing value for the condition in \"{0}\""
-msgstr ""
+msgstr "Brakująca wartość warunku w „{0}”"
 
 #: ../plugins/ConditionalRestrictions.py:139
 #: ../plugins/ConditionalRestrictions.py:170
@@ -4694,7 +4703,7 @@ msgstr "Niezgodność w liczbie nawiasów w „{0}”"
 #: ../plugins/ConditionalRestrictions.py:183
 #, python-brace-format
 msgid "Missing condition before or after AND combinator in \"{0}\""
-msgstr ""
+msgstr "Brakuje warunku przed operatorem AND lub po nim w „{0}”"
 
 #: ../plugins/ConditionalRestrictions.py:234
 #, python-brace-format
@@ -4807,7 +4816,7 @@ msgstr ""
 
 #: ../analysers/analyser_merge_power_substation_FR.py:37
 msgid "Power substation missing in OSM or without tag \"ref:FR:RTE\""
-msgstr ""
+msgstr "Stacja elektroenergetyczna nieobecna w OSM lub bez tagu „ref:FR:RTE”"
 
 #: ../analysers/analyser_merge_power_substation_minor_FR.py:31
 msgid "Minor distribution power substation missing in OSM"
@@ -4858,7 +4867,7 @@ msgstr ""
 #: ../plugins/ConditionalRestrictions.py:157
 #, python-brace-format
 msgid "Unexpected \"{0}\" before or after parentheses in \"{1}\""
-msgstr ""
+msgstr "Nieoczekiwane „{0}” przed nawiasami lub po nich w „{1}”"
 
 #: ../plugins/ConditionalRestrictions.py:205
 #, python-brace-format
@@ -4976,6 +4985,8 @@ msgid ""
 "The warning also shows up if `name:left` or `name:right` is spelled "
 "incorrectly."
 msgstr ""
+"Ostrzeżenie pojawia się również w przypadku błędnego zapisania `name:left` "
+"lub `name:right`."
 
 #: ../plugins/TagFix_Access.py:54
 msgid "Uncommon access value"
@@ -5365,7 +5376,7 @@ msgstr "Nieprawidłowe parking:[side]"
 #: ../plugins/Highway_Parking_Lane.py:93
 msgid ""
 "The side was not recognized, expected was either `left`, `right` or `both`."
-msgstr ""
+msgstr "Nie rozpoznano strony; oczekiwano wartości `left`, `right` lub `both`."
 
 #: ../plugins/Highway_Parking_Lane.py:95
 msgid "Use `parking:left`, `parking:right` or `parking:both`."
@@ -5413,6 +5424,8 @@ msgstr ""
 #: ../plugins/Highway_Parking_Lane.py:120
 msgid "Property of parking should be mapped on separately mapped parking area"
 msgstr ""
+"Obiekt typu parking należy zmapować na wydzielonym obszarze przeznaczonym na "
+"parking"
 
 #: ../plugins/Highway_Parking_Lane.py:122
 msgid ""
@@ -5586,7 +5599,7 @@ msgstr "Parking może być częściowo ogólnodostępny, a częściowo prywatny.
 #: ../analysers/analyser_osmosis_parking_highway.py:137
 #, python-brace-format
 msgid "highway: `access={0}` - parking: `access={1}`"
-msgstr ""
+msgstr "droga: `access={0}`, parking: `access={1}`"
 
 #: ../analysers/analyser_osmosis_polygon_intersects.py:229
 #, python-brace-format
@@ -5698,12 +5711,12 @@ msgstr ""
 #: ../plugins/ConditionalRestrictions.py:175
 #, python-brace-format
 msgid "Repeated condition `{0}` in `{1}`"
-msgstr ""
+msgstr "Powtórzony warunek `{0}` w `{1}`"
 
 #: ../plugins/ConditionalRestrictions.py:194
 #, python-brace-format
 msgid "Repeated condition `{0}` in `{1}` (in tag `{2}`)"
-msgstr ""
+msgstr "Powtórzony warunek `{0}` w `{1}` (w tagu `{2}`)"
 
 #: ../analysers/analyser_osmosis_highway_long_crossing.py:64
 msgid "Long crossing"
@@ -5749,7 +5762,7 @@ msgstr ""
 #: ../analysers/analyser_osmosis_way_angle.py:103
 #, python-brace-format
 msgid "railway={0} with suspicious angle {1}°"
-msgstr ""
+msgstr "railway={0} z podejrzanym kątem {1}°"
 
 #: ../plugins/ConditionalRestrictions.py:73
 msgid ""
@@ -5788,6 +5801,8 @@ msgstr ""
 msgid ""
 "Power substation is not known by the operator or misses substation=* value"
 msgstr ""
+"Stacja elektroenergetyczna nierozpoznana przez operatora lub brakuje "
+"wartości w `substation=*`"
 
 #: ../analysers/analyser_osmosis_highway_vs_building.py:457
 msgid ""
@@ -5937,6 +5952,8 @@ msgid ""
 "The relation contains the same member (with the same role) more than once. "
 "This is not expected for this type of relations."
 msgstr ""
+"Relacja zawiera ten sam element (z tą samą rolą) więcej niż raz. Nie jest to "
+"zgodne z oczekiwaniami dla tego typu relacji."
 
 #: ../analysers/analyser_osmosis_relation_duplicate_member.py:66
 msgid "Remove the duplicate members until only unique members remain."
@@ -6419,6 +6436,8 @@ msgid ""
 "The speed limit in `maxspeed` is very low and no type is given in `maxspeed:"
 "type` or `source:maxspeed`."
 msgstr ""
+"Ograniczenie prędkości w tagu `maxspeed` jest bardzo niskie, a w tagach "
+"`maxspeed:type` ani `source:maxspeed` nie podano typu."
 
 #: ../plugins/TagFix_Maxspeed_AT.py:79
 msgid ""
@@ -6499,6 +6518,8 @@ msgid ""
 "The speed limit in `maxspeed` is not consistent with the speed limit type in "
 "`maxspeed:type` or `source:maxspeed`."
 msgstr ""
+"Ograniczenie prędkości w tagu `maxspeed` nie jest zgodne z typem "
+"ograniczenia prędkości podanym w polu `maxspeed:type` lub `source:maxspeed`."
 
 #: ../plugins/TagFix_Maxspeed_AT.py:119
 msgid ""
