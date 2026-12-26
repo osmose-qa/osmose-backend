@@ -108,6 +108,8 @@ Ensure the interpretation of the tag does not change when you delete one item.''
             re.compile('railway:signal:.+'),
             re.compile('contact:.+'),
         }
+        # https://wiki.openstreetmap.org/wiki/Lifecycle_prefix
+        self.LifecyclePrefix = re.compile('^(disused|abandoned|was):')
 
     # http://en.wikibooks.org/wiki/Algorithm_Implementation/Strings/Levenshtein_distance#Python
     def levenshtein(self, s1, s2):
@@ -139,12 +141,13 @@ Ensure the interpretation of the tag does not change when you delete one item.''
         keys = tags.keys()
 
         for k in keys:
-            if k in self.WhitelistSimilarEqual:
-                continue # Key may have equal or similar values
             v = tags[k]
             if not ';' in v:
                 continue
-            if self.anyRegexMatch(self.WhitelistSimilarEqualRegex, k):
+            base_key = self.LifecyclePrefix.sub('', k)
+            if base_key in self.WhitelistSimilarEqual:
+                continue # Key may have equal or similar values
+            if self.anyRegexMatch(self.WhitelistSimilarEqualRegex, base_key):
                 continue # Key may have equal or similar values
             if k == 'source':
                 v = v.replace('Cadastre ; mise', 'Cadastre, mise') # France
@@ -156,9 +159,9 @@ Ensure the interpretation of the tag does not change when you delete one item.''
                             "text": T_("Duplicated values {key}={val}", key = k, val = tags[k]),
                             "fix": {k: ";".join(set(vs))} })
             else:
-                if k in self.WhitelistSimilar:
+                if base_key in self.WhitelistSimilar:
                     continue # Key may have similar values
-                if self.anyRegexMatch(self.WhitelistSimilarRegex, k):
+                if self.anyRegexMatch(self.WhitelistSimilarRegex, base_key):
                     continue # Key may have similar values
 
                 vs_long = filter(lambda w: len(w) > 6, vs)
@@ -193,6 +196,8 @@ class Test(TestPluginCommon):
                   {"source":"cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2013;cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2013"},
                   {"source":"cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2010;cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2013"},
                   {"source":"GSImaps/ort;GSImaps/std"},
+                  {"disused:opening_hours": "Mo 14:00-19:00; Tu-Fr 10:00-14:00; Mo 14:00-19:00"},
+                  {"disused:shop": "clothing;clothings"},
                  ]:
             self.check_err(a.node(None, t), t)
             self.check_err(a.way(None, t, None), t)
@@ -208,5 +213,8 @@ class Test(TestPluginCommon):
                   {"AND_toto":"121;121;121"},
                   {"NHD:ComID":"141725410;141725411"},
                   {"massgis:OS_ID":"305-735;305-764"},
+                  {"disused:opening_hours": "Mo-Fr 12:00-22:00; Sa 13:00-22:00; Su 12:00-21:00"},
+                  {"abandoned:phone": "+33 1 23 45 67 89;+33 1 23 45 67 80"},
+                  {"was:addr:housenumber": "1200001;1200001"},
                  ]:
             assert not a.node(None, t), t
