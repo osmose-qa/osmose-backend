@@ -25,8 +25,8 @@ class Bicycle(PluginMapCSS):
         self.errors[40301] = self.def_class(item = 4030, level = 2, tags = mapcss.list_('tag', 'highway') + mapcss.list_('cycleway', 'fix:chair'), title = mapcss.tr('{0} with {1} and {2}', 'cycleway', 'cycleway:right', 'cycleway:left'))
         self.errors[316020] = self.def_class(item = 3160, level = 3, tags = mapcss.list_('tag', 'highway') + mapcss.list_('cycleway', 'fix:survey'), title = mapcss.tr('Uncommon value of {0}', mapcss._tag_uncapture(capture_tags, '{0.key}')))
 
-        self.re_000d3400 = re.compile(r'footway|construction|proposed')
         self.re_0aaeb29d = re.compile(r'^((shared_lane|share_busway|no|none|lane|(\w|:)*(advisory|exclusive|pictogram)(\w|:)*)?(\||$))+$')
+        self.re_0f2db1e0 = re.compile(r'footway|construction|proposed|path')
         self.re_5b286a0d = re.compile(r'no|use_sidepath')
         self.re_6781a1fd = re.compile(r'no|none|separate')
         self.re_67b51e41 = re.compile(r'opposite|opposite_lane')
@@ -52,12 +52,22 @@ class Bicycle(PluginMapCSS):
                 # assertMatch:"way cycleway=a cycleway:right=b cycleway:left=c"
                 err.append({'class': 40301, 'subclass': 0, 'text': mapcss.tr('{0} with {1} and {2}', 'cycleway', 'cycleway:right', 'cycleway:left')})
 
-        # way[footway=sidewalk][highway!~/footway|construction|proposed/][highway]
+        # way[footway=sidewalk][highway!~/footway|construction|proposed|path/][highway]
+        # way[footway=sidewalk][highway=path][bicycle!=designated]
+        # way[footway=sidewalk][highway=path][foot!=designated]
         if ('footway' in keys and 'highway' in keys):
             match = False
             if not match:
                 capture_tags = {}
-                try: match = ((mapcss._tag_capture(capture_tags, 0, tags, 'footway') == mapcss._value_capture(capture_tags, 0, 'sidewalk')) and (not mapcss.regexp_test(mapcss._value_const_capture(capture_tags, 1, self.re_000d3400, 'footway|construction|proposed'), mapcss._tag_capture(capture_tags, 1, tags, 'highway'))) and (mapcss._tag_capture(capture_tags, 2, tags, 'highway')))
+                try: match = ((mapcss._tag_capture(capture_tags, 0, tags, 'footway') == mapcss._value_capture(capture_tags, 0, 'sidewalk')) and (not mapcss.regexp_test(mapcss._value_const_capture(capture_tags, 1, self.re_0f2db1e0, 'footway|construction|proposed|path'), mapcss._tag_capture(capture_tags, 1, tags, 'highway'))) and (mapcss._tag_capture(capture_tags, 2, tags, 'highway')))
+                except mapcss.RuleAbort: pass
+            if not match:
+                capture_tags = {}
+                try: match = ((mapcss._tag_capture(capture_tags, 0, tags, 'footway') == mapcss._value_capture(capture_tags, 0, 'sidewalk')) and (mapcss._tag_capture(capture_tags, 1, tags, 'highway') == mapcss._value_capture(capture_tags, 1, 'path')) and (mapcss._tag_capture(capture_tags, 2, tags, 'bicycle') != mapcss._value_const_capture(capture_tags, 2, 'designated', 'designated')))
+                except mapcss.RuleAbort: pass
+            if not match:
+                capture_tags = {}
+                try: match = ((mapcss._tag_capture(capture_tags, 0, tags, 'footway') == mapcss._value_capture(capture_tags, 0, 'sidewalk')) and (mapcss._tag_capture(capture_tags, 1, tags, 'highway') == mapcss._value_capture(capture_tags, 1, 'path')) and (mapcss._tag_capture(capture_tags, 2, tags, 'foot') != mapcss._value_const_capture(capture_tags, 2, 'designated', 'designated')))
                 except mapcss.RuleAbort: pass
             if match:
                 # -osmoseTags:list("footway","fix:chair")
@@ -65,7 +75,11 @@ class Bicycle(PluginMapCSS):
                 # throwWarning:tr("{0} without {1}","footway=sidewalk","highway=footway|construction|proposed")
                 # assertNoMatch:"way footway=sidewalk area:highway=footway"
                 # assertNoMatch:"way footway=sidewalk highway=construction construction=footway"
+                # assertMatch:"way footway=sidewalk highway=cycleway bicycle=designated foot=designated"
                 # assertNoMatch:"way footway=sidewalk highway=footway"
+                # assertNoMatch:"way footway=sidewalk highway=path bicycle=designated foot=designated"
+                # assertMatch:"way footway=sidewalk highway=path bicycle=designated"
+                # assertMatch:"way footway=sidewalk highway=path foot=designated"
                 # assertMatch:"way footway=sidewalk highway=path"
                 # assertNoMatch:"way footway=sidewalk highway=proposed proposed=footway"
                 err.append({'class': 20805, 'subclass': 0, 'text': mapcss.tr('{0} without {1}', 'footway=sidewalk', 'highway=footway|construction|proposed')})
@@ -243,7 +257,11 @@ class Test(TestPluginMapcss):
         self.check_err(n.way(data, {'cycleway': 'a', 'cycleway:left': 'c', 'cycleway:right': 'b'}, [0]), expected={'class': 40301, 'subclass': 0})
         self.check_not_err(n.way(data, {'area:highway': 'footway', 'footway': 'sidewalk'}, [0]), expected={'class': 20805, 'subclass': 0})
         self.check_not_err(n.way(data, {'construction': 'footway', 'footway': 'sidewalk', 'highway': 'construction'}, [0]), expected={'class': 20805, 'subclass': 0})
+        self.check_err(n.way(data, {'bicycle': 'designated', 'foot': 'designated', 'footway': 'sidewalk', 'highway': 'cycleway'}, [0]), expected={'class': 20805, 'subclass': 0})
         self.check_not_err(n.way(data, {'footway': 'sidewalk', 'highway': 'footway'}, [0]), expected={'class': 20805, 'subclass': 0})
+        self.check_not_err(n.way(data, {'bicycle': 'designated', 'foot': 'designated', 'footway': 'sidewalk', 'highway': 'path'}, [0]), expected={'class': 20805, 'subclass': 0})
+        self.check_err(n.way(data, {'bicycle': 'designated', 'footway': 'sidewalk', 'highway': 'path'}, [0]), expected={'class': 20805, 'subclass': 0})
+        self.check_err(n.way(data, {'foot': 'designated', 'footway': 'sidewalk', 'highway': 'path'}, [0]), expected={'class': 20805, 'subclass': 0})
         self.check_err(n.way(data, {'footway': 'sidewalk', 'highway': 'path'}, [0]), expected={'class': 20805, 'subclass': 0})
         self.check_not_err(n.way(data, {'footway': 'sidewalk', 'highway': 'proposed', 'proposed': 'footway'}, [0]), expected={'class': 20805, 'subclass': 0})
         self.check_err(n.way(data, {'highway': 'service', 'psv': 'no', 'service': 'psv'}, [0]), expected={'class': 40101, 'subclass': 0})
