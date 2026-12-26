@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: Osmose\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2014-04-28 19:47+0200\n"
-"PO-Revision-Date: 2026-09-28 18:09+0000\n"
-"Last-Translator: Babos Gábor <gabor.babos@gmail.com>\n"
+"PO-Revision-Date: 2026-12-23 12:51+0000\n"
+"Last-Translator: Babos Gábor <gbab@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/osmose/backend/"
 "hu/>\n"
 "Language: hu\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../analysers/analyser_merge_college_FR.py:31
 msgid "College not integrated"
@@ -187,7 +187,7 @@ msgstr "Sok árva pont"
 
 #: ../analysers/analyser_osmosis_polygon.py:110
 msgid "Invalid polygon"
-msgstr "Érvénytelen poligon"
+msgstr "Érvénytelen sokszög"
 
 #: ../analysers/analyser_osmosis_powerline.py:661
 msgid "Lone power tower or pole"
@@ -239,7 +239,7 @@ msgstr "Nagy kapcsolat"
 
 #: ../analysers/analyser_osmosis_relation_multipolygon.py:206
 msgid "Double inner polygon"
-msgstr "Dupla belső poligon"
+msgstr "Dupla belső sokszög"
 
 #: ../analysers/analyser_osmosis_relation_multipolygon.py:214
 msgid "Inconsistent multipolygon nature with members nature"
@@ -401,7 +401,7 @@ msgstr "Oda nem illő tag a multipoligonban"
 
 #: ../plugins/Structural_Multipolygon.py:46
 msgid "This multipolygon is a simple polygon"
-msgstr "Ez a multipoligon egy egyszerű poligon"
+msgstr "Ez a multipoligon egy egyszerű sokszög"
 
 #: ../plugins/Structural_UnclosedArea.py:30
 msgid "Unclosed area"
@@ -906,7 +906,7 @@ msgstr "`start_date` címkét kell használni a következőn: {0}"
 #: ../plugins/TagFix_Note_Lang_fr.py:112 ../plugins/TagFix_Note_Lang_fr.py:115
 #, python-format, python-brace-format
 msgid "Use opening_hours tag for \"{0}\""
-msgstr "`opening_hours` címkét kell használni a következőn: {0}"
+msgstr "`opening_hours` címkét használd a következőn: {0}"
 
 #: ../plugins/TagFix_Note_Lang_fr.py:120
 #, python-format, python-brace-format
@@ -1812,8 +1812,8 @@ msgid ""
 "wiki. Add the proper tags if something already exists."
 msgstr ""
 "Lásd: a [heritage](https://wiki.openstreetmap.org/wiki/Key:heritage) "
-"kulcsról szóló bejegyzést az OSM wikin. Helyezzen el egy pontot vagy – ha "
-"valami már létezik – adja hozzá a megfelelő címkéket."
+"kulcsról szóló bejegyzést az OSM wikin. Helyezz el egy pontot vagy – ha "
+"valami már létezik – add hozzá a megfelelő címkéket."
 
 #: ../analysers/analyser_merge_heritage_FR_merimee.py:41
 msgid ""
@@ -1974,10 +1974,10 @@ msgid ""
 "Rep%C3%A8res_G%C3%A9od%C3%A9siques)).\n"
 "It could be that all the surrounding buildings are shifted."
 msgstr ""
-"Ne mozgassa a földmérési pontot, mert az hivatkozási pont (lásd [a geodéziai "
-"markerek importálása (FR)] (https://wiki.openstreetmap.org/wiki/France/"
-"Rep%C3%A8res_G%C3%A9od%C3%A9siques). Előfordulhat, hogy az összes környező "
-"épület el van tolva."
+"Ne mozdítsd el a földmérési pontot, mert az hivatkozási pont (lásd [a "
+"geodéziai markerek importálása (FR)] (https://wiki.openstreetmap.org/wiki/"
+"France/Rep%C3%A8res_G%C3%A9od%C3%A9siques). Előfordulhat, hogy az összes "
+"környező épület el van tolva."
 
 #: ../analysers/analyser_osmosis_cycleway_track.py:65
 msgid ""
@@ -2158,9 +2158,9 @@ msgid ""
 "[highway=traffic_signals](https://wiki.openstreetmap.org/wiki/Tag:"
 "highway%3Dtraffic_signals)."
 msgstr ""
-"Nagyon valószínű, hogy a kereszteződésben a jelzőlámpák egymásnak "
-"ellentmondanak, lásd még [highway=traffic_signals](https://"
-"wiki.openstreetmap.org/wiki/Tag:highway%3Dtraffic_signals)."
+"A kereszteződésben a jelzőlámpák valószínűleg ellentmondanak egymásnak, lásd "
+"még [highway=traffic_signals](https://wiki.openstreetmap.org/wiki/"
+"Tag:highway%3Dtraffic_signals)."
 
 #: ../analysers/analyser_osmosis_highway_tunnel_bridge.py:169
 msgid ""
@@ -2253,10 +2253,10 @@ msgid ""
 "changing the order of these nodes, by adding new nodes or by creating\n"
 "multiple polygons."
 msgstr ""
-"Keresse meg, hogy a sokszög hol metszi önmagát (azaz „8”-t formáz), és "
-"alakítsa át a geometriát egy vagy több hurokká („0” formává). Ehhez "
-"távolítson el pontokat, módosítsa a sorrendjüket, adjon hozzá új pontokat "
-"vagy alakítson ki több sokszöget."
+"Keresd meg, hogy a sokszög hol metszi önmagát (azaz „8”-t formáz), és "
+"alakítsd át az alakzatot egy vagy több hurokká („0” formává). Ehhez távolíts "
+"el pontokat, módosítsd a sorrendjüket, adj hozzá új pontokat vagy alakíts ki "
+"több sokszöget."
 
 #: ../analysers/analyser_osmosis_polygon.py:108
 msgid "Make sure the nodes to move do not belong to other way."
@@ -2313,7 +2313,7 @@ msgid ""
 "classes](https://wiki.openstreetmap.org/wiki/Relations/"
 "Relations_are_not_Categories)."
 msgstr ""
-"[A kapcsolatok nem kategóriák](https://wiki.openstreetmap.org/wiki/Relations/"
+"[A kapcsolat nem kategória](https://wiki.openstreetmap.org/wiki/Relations/"
 "Relations_are_not_Categories)."
 
 #: ../analysers/analyser_osmosis_relation_multipolygon.py:208
@@ -2361,7 +2361,7 @@ msgstr ""
 #: ../analysers/analyser_osmosis_relation_multipolygon.py:229
 msgid "Close the way to make a polygon or add to a multipolygon."
 msgstr ""
-"A vonalat zárja be önmagába (hogy egy sokszög jöjjön létre), vagy adja hozzá "
+"A vonalat zárd be önmagába (hogy egy sokszög jöjjön létre), vagy add hozzá "
 "egy multipoligonhoz."
 
 #: ../analysers/analyser_osmosis_relation_restriction.py:368
@@ -2424,9 +2424,9 @@ msgid ""
 "After verifying that it is an access road to the roundabout and they\n"
 "were well oriented, set the tag `oneway=yes` on the two segments."
 msgstr ""
-"Miután megbizonyosodott arról, hogy a körforgalomba bevezető utakról van "
-"szó, és megfelelő irányba állna, állítsa be a `oneway=yes` egyirányúság "
-"címkét a két szakaszra."
+"Miután megbizonyosodtál arról, hogy a körforgalomba bevezető útról van szó, "
+"és a megfelelő irányba áll, állítsd be a `oneway=yes` egyirányúság címkét a "
+"két szakaszra."
 
 #: ../analysers/analyser_osmosis_roundabout_level.py:288
 msgid ""
@@ -2455,7 +2455,7 @@ msgstr "Válassza szét a kereszteződés pontjait több különállóra."
 
 #: ../analysers/analyser_osmosis_roundabout_level.py:304
 msgid "Way through the roundabout without stopping."
-msgstr "Megszakítás nélkül átvezet egy vonal a körforgalmon."
+msgstr "A vonal megszakítás nélkül átvezet a körforgalmon."
 
 #: ../analysers/analyser_osmosis_roundabout_level.py:306
 msgid "Check if it is really a roundabout and cut the way."
@@ -2683,7 +2683,7 @@ msgstr ""
 #: ../plugins/Highway_Lanes.py:45
 msgid "You can not set opposite lanes data on a one way."
 msgstr ""
-"Egyirányú utcában nem lehet a szembejövő sávra vonatkozó címkéket használni."
+"Egyirányú utcában nem lehet a szembejövő sávra vonatkozó címkét használni."
 
 #: ../plugins/Highway_Lanes.py:53
 msgid "Right must be on the right and left on the left."
@@ -3026,8 +3026,8 @@ msgid ""
 "Use a more appropriate tag as `description=*`, `opening_hours=*` or\n"
 "`fixme=*` so it can be found more easily."
 msgstr ""
-"Használjon helyénvalóbb címkét, hogy könnyebb legyen megtalálni az "
-"információt (pl. `description=*`, `opening_hours=*` vagy `fixme=*`)."
+"Használj helyénvalóbb címkét, hogy könnyebb legyen megtalálni az információt "
+"(pl. `description=*`, `opening_hours=*` vagy `fixme=*`)."
 
 #: ../plugins/TagFix_Note_Lang_fr.py:45
 msgid "The analysis can provide crazy result."
@@ -3050,7 +3050,7 @@ msgid ""
 "Determine the right role, possibly set the value of the role in a\n"
 "tag."
 msgstr ""
-"Határozza meg a helyes szerepet, és esetleg egy címkében adja meg a szerep "
+"Határozd meg a helyes szerepet, és esetleg egy címkében add meg a szerep "
 "értékét."
 
 #: ../plugins/TagFix_Tree_Lang_fr.py:73
@@ -3294,7 +3294,7 @@ msgid ""
 msgstr ""
 "A [térképezés módját lásd a wikin](https://wiki.openstreetmap.org/wiki/"
 "France/data.gouv.fr/Bornes_de_Recharge_pour_V%C3%A9hicules_%C3%89lectriques)"
-": helyezze el pontként, vagy ha már szerepel a térképen, egészítse ki a "
+": helyezd el pontként, vagy ha már szerepel a térképen, egészítsd ki a "
 "címkéit."
 
 #: ../analysers/analyser_merge_charging_station_FR.py:58
@@ -3347,8 +3347,8 @@ msgid ""
 "openstreetmap.org/wiki/Lifecycle_prefix)."
 msgstr ""
 "Elképzelhető, hogy egy használaton kívüli villamos létesítmény már nem "
-"kapcsolódnak a hálózathoz. Ilyenkor használja a `disused:` [életciklus-"
-"előtagot](https://wiki.openstreetmap.org/wiki/Lifecycle_prefix)"
+"kapcsolódnak a hálózathoz. Ilyenkor a `disused:` [életciklus-előtagot]"
+"(https://wiki.openstreetmap.org/wiki/Lifecycle_prefix) használd"
 
 #: ../analysers/analyser_osmosis_powerline.py:670
 #: ../analysers/analyser_osmosis_powerline.py:679
@@ -3521,7 +3521,7 @@ msgid ""
 "[Key:start_date](https://wiki.openstreetmap.org/wiki/Key:start_date)"
 msgstr ""
 "A megadott dátum formátuma nem felel meg a [`start_date`](https://"
-"wiki.openstreetmap.org/wiki/Key:start_date) címke szabványainak"
+"wiki.openstreetmap.org/wiki/Key:start_date) címke szabályainak"
 
 #: ../plugins/Date.py:84 ../plugins/Date.py:86
 #: ../plugins/Name_ShouldBeHousenumber.py:63 ../plugins/Name_UpperCase.py:70
@@ -3854,7 +3854,7 @@ msgid ""
 "The side was not recognized, see\n"
 "[`parking:lane=*`](https://wiki.openstreetmap.org/wiki/Key:parking:lane)."
 msgstr ""
-"Nem sikerült felismerni az oldalt. Lásd: [`parking:lane=*`](https://"
+"Nem lehet felismerni az oldalt. Lásd: [`parking:lane=*`](https://"
 "wiki.openstreetmap.org/wiki/Key:parking:lane)."
 
 #: ../analysers/analyser_merge_parking_FR_BNLS.py:32
@@ -3870,8 +3870,8 @@ msgstr ""
 "parkolóadatbázis (amely útszéli parkolóhelyeket nem tartalmaz).\n"
 "\n"
 "[Térképre rajzolásuk részleteit lásd a wikin](https://wiki.openstreetmap.org/"
-"wiki/France/data.gouv.fr/Base_nationale_des_lieux_de_stationnement). "
-"Rajzoljon a térképre egy pontot, vagy ha már megvan, egészítse ki a címkéit."
+"wiki/France/data.gouv.fr/Base_nationale_des_lieux_de_stationnement). Rajzolj "
+"a térképre egy pontot, vagy ha már megvan, egészítsd ki a címkéit."
 
 #: ../analysers/analyser_merge_parking_FR_BNLS.py:46
 #, python-brace-format
@@ -3883,8 +3883,8 @@ msgid ""
 "If after review you are sure that it is new data and right for\n"
 "OpenStreetMap, then you can add it."
 msgstr ""
-"Ha a vizsgálat után biztos abban, hogy ez új adat és az OpenStreetMapnek "
-"megfelelő, akkor felrajzolhatja."
+"Ha az áttekintés után biztos vagy abban, hogy ez új adat és az "
+"OpenStreetMapnek megfelelő, akkor felrajzolhatod."
 
 #: ../analysers/Analyser_Merge.py:1230
 msgid "Be sure that it does not already exist in another place."
@@ -3895,7 +3895,8 @@ msgid ""
 "This is reported from an open data source, without any prior individual\n"
 "verification of this data."
 msgstr ""
-"Nyíltadat-forrásból származik, ahol adatok nincsenek egyenként ellenőrizve."
+"Nyíltadat-forrásból származik, ahol adatok nincsenek előzetesen egyenként "
+"ellenőrizve."
 
 #: ../analysers/Analyser_Merge.py:1392
 msgid ""
@@ -3922,7 +3923,7 @@ msgid ""
 "into OSM, you must do critical review of data integration."
 msgstr ""
 "Nyíltadat-forrásból származik, de ez nem elegendő az adatok minőségének "
-"biztosításához. Térképre rajzolás előtt ellenőrizze az adatokat. Nem szabad "
+"biztosításához. Térképre rajzolás előtt ellenőrizd az adatokat. Nem szabad "
 "vakon importálni az OSM-be, az adatbevitelt kritikusan felül kell vizsgálni."
 
 #: ../analysers/analyser_osmosis_highway_traffic_signals.py:164
@@ -4127,9 +4128,9 @@ msgid ""
 "Location of defibrillators from this dataset can be very approximative. "
 "Check carefully the position before adding to OSM."
 msgstr ""
-"A defibrillátorok elhelyezkedése ezen adatkészlet alapján nagyon "
-"hozzávetőleges is lehet. Gondosan ellenőrizze a helyszínen, mielőtt térképre "
-"rajzolja."
+"A defibrillátor elhelyezkedése ezen adatkészlet alapján nagyon "
+"hozzávetőleges is lehet. Gondosan ellenőrizd a helyszínen, mielőtt térképre "
+"rajzolnád."
 
 #: ../plugins/TagFix_MultipleTag2.py:26
 msgid "Remove `level` and check if `layer` is needed instead."
@@ -4789,8 +4790,8 @@ msgid ""
 "After checking, create a \"river\" line inside the river bank polygon or\n"
 "eliminate the river bank polygon."
 msgstr ""
-"Ellenőrzést követően rajzolja be a folyót a folyópartok által meghatározott "
-"sokszögbe vagy törölje a folyópart-sokszöget."
+"Ellenőrzést követően rajzold be a folyót a folyópartok által meghatározott "
+"sokszögbe vagy töröld a folyópart-sokszöget."
 
 #: ../plugins/Highway_Lanes.py:71
 msgid "Merge lane and other turn lane in a single lane"
@@ -5006,10 +5007,10 @@ msgid ""
 "changes at a crossroads, if this is the case, split the street and set the\n"
 "proper names of both parts."
 msgstr ""
-"* A név duplikálva van, töröljön egyet.\n"
-"* Más esetben fel kell mérni a környéket: ellenőrizze, hogy az utca neve nem "
-"módosul-e a egy kereszteződést követően. Ha ez a helyzet, akkor vágja el az "
-"utcát, és adja meg a két rész megfelelő neveit."
+"* A név duplikálva van, töröld az egyiket.\n"
+"* Más esetben fel kell mérned a környéket: ellenőrizd, hogy az utca neve nem "
+"változik-e meg egy kereszteződést követően. Ha ez a helyzet, akkor vágd el "
+"az utcát, és add meg a két rész megfelelő neveit."
 
 #: ../analysers/analyser_merge_bicycle_parking_ES_madrid.py:31
 #: ../analysers/analyser_merge_bicycle_parking_FR_brest.py:30
@@ -5673,7 +5674,7 @@ msgid ""
 "Consider switching to the new [street parking tagging scheme](\"https://wiki."
 "openstreetmap.org/wiki/Street_parking)."
 msgstr ""
-"Fontolja meg az új [utcaiparkolás-címkézési séma](https://"
+"Fontold meg az új [utcaiparkolás-címkézési séma](https://"
 "wiki.openstreetmap.org/wiki/Street_parking) használatát."
 
 #: ../plugins/Highway_Parking_Lane.py:91
@@ -5894,7 +5895,7 @@ msgid ""
 "kerbs are not located on the road, but alongsides."
 msgstr ""
 "![](https://wiki.openstreetmap.org/w/images/e/ef/Kerb-on-highway.png)\n"
-"A fölső példában a járdaszegély a közút mellett található, és csak az "
+"A fölső példában a járdaszegély az úttest mellett található, és csak az "
 "átkelni akaró gyalogosoknak kell átlépniük a járdaszegélyen. \n"
 "Az alsó példában a járdaszegélyen az autóknak is át kell hajtaniuk.\n"
 "A járdaszegély általában nem az úton van, hanem mellette."
@@ -5921,7 +5922,7 @@ msgstr ""
 "kellene haladnunk a kapun.\n"
 "\n"
 "![](https://wiki.openstreetmap.org/w/images/e/ef/Kerb-on-highway.png)\n"
-"A fölső példában a járdaszegély a közút mellett található, és csak az "
+"A fölső példában a járdaszegély az úttest mellett található, és csak az "
 "átkelni akaró gyalogosoknak kell átlépniük a járdaszegélyen. \n"
 "Az alsó példában a járdaszegélyen az autóknak is át kell hajtaniuk.\n"
 "A járdaszegély általában nem az úton van, hanem mellette."
@@ -5977,10 +5978,10 @@ msgid ""
 "`bridge=*` where appropriate, together with `layer=*` if needed."
 msgstr ""
 "Ha a közlekedést jelző vonalnak (például egy útnak) mindkét oldalán pl. "
-"szántóföld vagy erdő van, akkor vágja ki az út alakját az erdőt jelző "
+"szántóföld vagy erdő van, akkor vágd ki az út alakját az erdőt jelző "
 "sokszögből.\n"
-"Ha viszont a közlekedési útvonal alagútban vagy hídon vezet, akkor adjon "
-"hozzá egy  `tunnel=*` vagy `bridge=*` címkét és szükség esetén a megfelelő "
+"Ha viszont a közlekedési útvonal alagútban vagy hídon vezet, akkor adj hozzá "
+"egy  `tunnel=*` vagy `bridge=*` címkét és szükség szerint a megfelelő "
 "`layer=*` jelölést is."
 
 #: ../analysers/analyser_osmosis_polygon_intersects.py:208
@@ -6869,7 +6870,7 @@ msgid ""
 "see [Implicit maxspeed values](https://wiki.openstreetmap.org/wiki/Key:"
 "maxspeed#Implicit_maxspeed_values)."
 msgstr ""
-"Adjon meg egy `maxspeed` címkét, valamint egy `maxspeed:type` vagy "
+"Adj meg egy `maxspeed` címkét, valamint egy `maxspeed:type` vagy "
 "`source:maxspeed` címkét.\n"
 "Felhasználható értékek: [Implicit maxspeed values](https://"
 "wiki.openstreetmap.org/wiki/Key:maxspeed#Implicit_maxspeed_values)."
@@ -6906,7 +6907,7 @@ msgid ""
 "see [Implicit maxspeed values](https://wiki.openstreetmap.org/wiki/Key:"
 "maxspeed#Implicit_maxspeed_values)."
 msgstr ""
-"Adjon meg egy `maxspeed` címkét, és adja meg a fajtáját egy `maxspeed:type` "
+"Adj meg egy `maxspeed` címkét, és adja meg a fajtáját egy `maxspeed:type` "
 "vagy `source:maxspeed` címkével.\n"
 "Felhasználható értékek: [Implicit maxspeed values](https://"
 "wiki.openstreetmap.org/wiki/Key:maxspeed#Implicit_maxspeed_values)."
@@ -6983,7 +6984,7 @@ msgid ""
 "see [Implicit maxspeed values](https://wiki.openstreetmap.org/wiki/Key:"
 "maxspeed#Implicit_maxspeed_values)."
 msgstr ""
-"Adja meg a megfelelő sebességkorlátozás-fajtát.\n"
+"Add meg a megfelelő sebességkorlátozás-fajtát.\n"
 "Felhasználható értékek: [Implicit maxspeed values](https://"
 "wiki.openstreetmap.org/wiki/Key:maxspeed#Implicit_maxspeed_values)."
 
@@ -7021,7 +7022,7 @@ msgid ""
 "see [Implicit maxspeed values](https://wiki.openstreetmap.org/wiki/Key:"
 "maxspeed#Implicit_maxspeed_values)."
 msgstr ""
-"Vagy `maxspeed:type` vagy `source:maxspeed címkét adjon meg.\n"
+"Vagy `maxspeed:type` vagy `source:maxspeed címkét adj meg.\n"
 "Felhasználható értékek: [Implicit maxspeed values](https://"
 "wiki.openstreetmap.org/wiki/Key:maxspeed#Implicit_maxspeed_values)."
 
@@ -7045,7 +7046,7 @@ msgid ""
 "see [Implicit maxspeed values](https://wiki.openstreetmap.org/wiki/Key:"
 "maxspeed#Implicit_maxspeed_values)."
 msgstr ""
-"Állítson be megfelelően `maxspeed`, `maxspeed:type` vagy `source:maxspeed` "
+"Állíts be megfelelően `maxspeed`, `maxspeed:type` vagy `source:maxspeed` "
 "címkéket\n"
 "Felhasználható értékek: [Implicit maxspeed values](https://"
 "wiki.openstreetmap.org/wiki/Key:maxspeed#Implicit_maxspeed_values)."
