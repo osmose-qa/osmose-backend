@@ -46,7 +46,7 @@ way[cycleway][cycleway:right][cycleway:left] {
     assertMatch: "way cycleway=a cycleway:right=b cycleway:left=c";
 }
 
-way[footway=sidewalk][highway!~/footway|construction|proposed/][highway][highway!=path],
+way[footway=sidewalk][highway!~/footway|construction|proposed|path/][highway],
 way[footway=sidewalk][highway=path][bicycle!=designated],
 way[footway=sidewalk][highway=path][foot!=designated] {
     throwWarning: tr("{0} without {1}", "footway=sidewalk", "highway=footway|construction|proposed");
@@ -58,7 +58,6 @@ way[footway=sidewalk][highway=path][foot!=designated] {
     assertMatch: "way footway=sidewalk highway=path foot=designated";
     assertMatch: "way footway=sidewalk highway=cycleway bicycle=designated foot=designated";
     assertNoMatch: "way footway=sidewalk highway=path bicycle=designated foot=designated";
-    assertNoMatch: "way footway=sidewalk highway=path bicycle=designated foot=designated segregated=no";
     assertNoMatch: "way footway=sidewalk highway=footway";
     assertNoMatch: "way footway=sidewalk area:highway=footway";
     assertNoMatch: "way footway=sidewalk highway=construction construction=footway";
