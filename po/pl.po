@@ -20,7 +20,7 @@ msgstr ""
 "Project-Id-Version: Osmose\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2014-04-28 19:47+0200\n"
-"PO-Revision-Date: 2026-12-26 12:05+0000\n"
+"PO-Revision-Date: 2026-12-29 02:27+0000\n"
 "Last-Translator: maro21 <maro-21@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/osmose/backend/"
 "pl/>\n"
@@ -2109,6 +2109,9 @@ msgid ""
 "[highway=traffic_signals](https://wiki.openstreetmap.org/wiki/Tag:"
 "highway%3Dtraffic_signals)."
 msgstr ""
+"Jest bardzo prawdopodobne, że sygnalizacja świetlna na skrzyżowaniu nie jest "
+"ze sobą spójna. Zobacz też [highway=traffic_signals](https://"
+"wiki.openstreetmap.org/wiki/Tag:highway%3Dtraffic_signals)."
 
 #: ../analysers/analyser_osmosis_highway_tunnel_bridge.py:169
 msgid ""
@@ -2272,6 +2275,7 @@ msgid ""
 "Remove the ring without tag. Add in the relation the one with the tags\n"
 "as `inner` role."
 msgstr ""
+"Usuń pierścień bez tagu. Dodaj w relacji ten z tagami jako rolę `inner`."
 
 #: ../analysers/analyser_osmosis_relation_multipolygon.py:216
 msgid ""
@@ -2352,6 +2356,9 @@ msgid ""
 "a sign of roundabout insertion way. These segments are often\n"
 "one-way."
 msgstr ""
+"Krótkie odcinki dróg są połączone z rondem i łączą się ze sobą. Często jest "
+"to oznaka drogi wjeżdżającej na rondo. Odcinki te są zazwyczaj "
+"jednokierunkowe."
 
 #: ../analysers/analyser_osmosis_roundabout_level.py:285
 msgid ""
@@ -2657,6 +2664,8 @@ msgid ""
 "In France the rule is that a hyphen is used when we refer to a a holy\n"
 "thing (\"Saint-*\" in French)."
 msgstr ""
+"We Francji obowiązuje zasada, że łącznik stosuje się w odniesieniu do rzeczy "
+"świętych (w języku francuskim „Saint-*”)."
 
 #: ../plugins/Name_Saint_FR.py:38
 msgid "Add a hyphen."
@@ -2730,6 +2739,8 @@ msgid ""
 "source is illegal, promptly notify the contributor to remove\n"
 "contributions."
 msgstr ""
+"W razie potrzeby popraw źródło i lokalizację obiektu. Jeśli źródło jest "
+"niedozwolone, niezwłocznie powiadom autora, żeby usunął swoje treści."
 
 #: ../plugins/Source.py:47
 msgid ""
@@ -2778,6 +2789,9 @@ msgid ""
 "\n"
 "Double polygon connected by a string to remove."
 msgstr ""
+"![](https://wiki.openstreetmap.org/w/images/5/5a/Osmose-eg-error-1010.png)\n"
+"\n"
+"Podwójny wielokąt połączony linią – do usunięcia."
 
 #: ../plugins/Structural_Multipolygon.py:33
 msgid "Possible roles are `outer`, `inner` or nothing (not recommended)."
@@ -2912,6 +2926,8 @@ msgid ""
 "Use a more appropriate tag as `description=*`, `opening_hours=*` or\n"
 "`fixme=*` so it can be found more easily."
 msgstr ""
+"Użyj bardziej odpowiedniego tagu, np. `description=*`, `opening_hours=*` lub "
+"`fixme=*`, aby łatwiej było go znaleźć."
 
 #: ../plugins/TagFix_Note_Lang_fr.py:45
 msgid "The analysis can provide crazy result."
@@ -3561,6 +3577,8 @@ msgid ""
 "Large intersections may also be duplicates - in which case you should delete "
 "the less accurate elements."
 msgstr ""
+"Duże skrzyżowania również mogą być zduplikowane – w takim przypadku należy "
+"usunąć elementy mniej dokładne."
 
 #: ../analysers/analyser_osmosis_building_overlaps.py:170
 msgid "The area of this feature is too small to possibly be a building."
@@ -3782,7 +3800,7 @@ msgstr ""
 
 #: ../analysers/analyser_osmosis_highway_traffic_signals.py:164
 msgid "A nearby node already has the `highway=traffic_signals` tag."
-msgstr ""
+msgstr "Pobliski węzeł ma już tag `highway=traffic_signals`."
 
 #: ../analysers/analyser_osmosis_highway_turn_lanes.py:141
 msgid "Bad lanes number or `turn:lanes` before and after this node"
@@ -3936,6 +3954,8 @@ msgid ""
 "Change the role in the relation to platform or add the stop to the way and "
 "turn it to a public_transport=stop_position"
 msgstr ""
+"Zmień rolę w relacji dotyczącej peronu lub dodaj przystanek do linii i "
+"przekształć go w `public_transport=stop_position`"
 
 #: ../analysers/analyser_osmosis_way_approximate.py:167
 #, python-brace-format
@@ -4247,6 +4267,9 @@ msgid ""
 "Find the origin of these nodes. They probably result from a bad import.\n"
 "Contact the contributor submitting the nodes or remove them."
 msgstr ""
+"Znajdź źródło tych węzłów. Prawdopodobnie powstały one w wyniku "
+"nieprawidłowego importu. Skontaktuj się z osobą, która je dodała, albo usuń "
+"je."
 
 #: ../analysers/analyser_osmosis_relation_public_transport.py:599
 msgid "Stop position without platform nor bus stop"
@@ -4618,10 +4641,12 @@ msgid ""
 "It is unlikely that merge_to_* and another turn lane value are indicated on "
 "a single lane."
 msgstr ""
+"Jest mało prawdopodobne, aby na jednym pasie ruchu widniały oznaczenia "
+"`merge_to_*` oraz inna wartość pasa do skrętu."
 
 #: ../plugins/Highway_Lanes.py:75
 msgid "Indicated turn lane together with `none`"
-msgstr ""
+msgstr "Wskazany pas do skrętu razem z „none”"
 
 #: ../plugins/Highway_Lanes.py:77
 msgid ""
@@ -4632,7 +4657,7 @@ msgstr ""
 #: ../plugins/Highway_Lanes.py:140
 #, python-brace-format
 msgid "Combined none and indicated turn lane: \"{0}\""
-msgstr ""
+msgstr "Połączenie opcji „brak” i wyznaczonego pasa do skrętu: „{0}”"
 
 #: ../plugins/Highway_Lanes.py:148
 #, python-brace-format
@@ -4651,6 +4676,9 @@ msgid ""
 "all/files/charte_toponymie_ign.pdf)\" of\n"
 "IGN (French geographic name conventions)"
 msgstr ""
+"Zastosowanie „[charte de toponymie](https://web.archive.org/web/2019/http://"
+"education.ign.fr/sites/all/files/charte_toponymie_ign.pdf)” opracowanej "
+"przez IGN (francuskie zasady nazewnictwa geograficznego)"
 
 #: ../plugins/ConditionalRestrictions.py:49
 msgid "Bad conditional restriction"
@@ -4862,6 +4890,9 @@ msgid ""
 "conditions of a conditional restriction use the same syntax as the key "
 "`opening_hours`."
 msgstr ""
+"Warunek oparty na dacie lub czasie jest nieprawidłowy albo ma błędny format. "
+"Warunki czasowe w ograniczeniach warunkowych wykorzystują tę samą składnię, "
+"co klucz `opening_hours`."
 
 #: ../plugins/ConditionalRestrictions.py:133
 #: ../plugins/ConditionalRestrictions.py:157
@@ -4872,7 +4903,7 @@ msgstr "Nieoczekiwane „{0}” przed nawiasami lub po nich w „{1}”"
 #: ../plugins/ConditionalRestrictions.py:205
 #, python-brace-format
 msgid "Involves \"{0}\" in \"{1}\". Consider using \"{2}\""
-msgstr ""
+msgstr "Wiąże się to z „{0}” w „{1}”. Rozważ użycie „{2}”"
 
 #: ../plugins/ConditionalRestrictions.py:207
 #, python-brace-format
@@ -4920,7 +4951,7 @@ msgstr ""
 #: ../plugins/Highway_Lanes.py:211
 #, python-brace-format
 msgid "Impossible lane change in tag \"{0}\""
-msgstr ""
+msgstr "Niemożliwa zmiana pasa ruchu w tagu „{0}”"
 
 #: ../plugins/Name_ShouldBeHousenumber.py:31
 msgid "Name with only numbers"
@@ -5105,6 +5136,9 @@ msgid ""
 "Circular highways without right of way should be tagged as "
 "`junction=circular`."
 msgstr ""
+"Droga z tagiem `junction=roundabout` musi z definicji mieć pierwszeństwo "
+"przejazdu. Drogi okrężne bez pierwszeństwa przejazdu należy oznaczyć tagiem "
+"`junction=circular`."
 
 #: ../analysers/analyser_osmosis_roundabout.py:112
 msgid ""
@@ -5214,6 +5248,9 @@ msgid ""
 "Ensure the interpretation of the tag does not change when you delete one "
 "item."
 msgstr ""
+"W niektórych przypadkach wszystkie wartości mogą być obowiązkowe.\n"
+"\n"
+"Upewnij się, że usunięcie jednej pozycji nie wpłynie na interpretację tagu."
 
 #: ../plugins/TagFix_DuplicateValue.py:169
 #, python-brace-format
@@ -5389,6 +5426,9 @@ msgid ""
 "you should use `parking:both:maxstay=2 hours`, and not `parking:maxstay=2 "
 "hours`."
 msgstr ""
+"Aby określić, że na ulicy (po obu stronach) można parkować tylko przez 2 "
+"godziny, należy użyć `parking:both:maxstay=2 hours`, a nie "
+"`parking:maxstay=2 hours`."
 
 #: ../plugins/Highway_Parking_Lane.py:101
 msgid "parking:[side]:* without parking:[side] value"
@@ -5454,6 +5494,8 @@ msgid ""
 "{0} together with {1}, usually {1} is located underneath the {2}. Tag the "
 "{3} as a separate object."
 msgstr ""
+"{0} razem z {1}. Zazwyczaj {1} znajduje się pod {2}. Oznacz {3} jako "
+"oddzielny obiekt."
 
 #: ../plugins/indoor.py:24 ../plugins/indoor.py:67 ../plugins/indoor.py:172
 #: ../plugins/indoor.py:218
@@ -5472,6 +5514,9 @@ msgid ""
 "Most street-side glass containers only accept soda-lime glass (e.g. bottles "
 "and jars), but not glasses for high temperatures or window glass."
 msgstr ""
+"Większość ulicznych pojemników na szkło przyjmuje wyłącznie szkło sodowo-"
+"wapniowe (np. butelki i słoiki), natomiast nie nadaje się do nich szkło "
+"odporne na wysokie temperatury ani szkło okienne."
 
 #: ../plugins/Colour.py:95 ../plugins/Colour.py:161 ../plugins/Colour.py:315
 #: ../plugins/Colour.py:387 ../plugins/Colour.py:537 ../plugins/Colour.py:603
@@ -5707,6 +5752,8 @@ msgid ""
 "Two different values are set to apply under the same condition or a "
 "condition is repeated. The first value is overruled by the second value."
 msgstr ""
+"Ustawiono dwie różne wartości, które mają obowiązywać w tym samym warunku, "
+"lub warunek jest powtórzony. Pierwsza wartość zostaje zastąpiona przez drugą."
 
 #: ../plugins/ConditionalRestrictions.py:175
 #, python-brace-format
@@ -5780,6 +5827,8 @@ msgid ""
 "It is not street parking, it is off-road parking (with or without fee, for "
 "all or not...)"
 msgstr ""
+"Nie jest to obok jezdni, lecz parking poza pasem drogowym (płatny lub "
+"bezpłatny, dostępny dla wszystkich lub nie...)"
 
 #: ../analysers/analyser_merge_power_branch_FR.py:31
 msgid "Power line branch not known by the operator"
@@ -5825,6 +5874,8 @@ msgid ""
 "Check if tags `ref:INSEE` and `name` are consistent with the [COG\n"
 "database](https://www.insee.fr/fr/information/2560452)."
 msgstr ""
+"Sprawdź, czy tagi `ref:INSEE` i `name` są zgodne z [bazą danych COG](https://"
+"www.insee.fr/fr/information/2560452)."
 
 #: ../plugins/Administrative_INSEE_Name.py:53
 msgid ""
@@ -6066,17 +6117,17 @@ msgstr ""
 #: ../analysers/analyser_merge_recycling_FR_bm.py:31
 #, python-brace-format
 msgid "{0} glass or food waste recycling not integrated"
-msgstr ""
+msgstr "{0} recykling szkła lub odpadów spożywczych niezintegrowany"
 
 #: ../analysers/analyser_merge_recycling_FR_bm.py:33
 #, python-brace-format
 msgid "{0} glass or food waste recycling, integration suggestion"
-msgstr ""
+msgstr "{0} recykling szkła lub odpadów spożywczych, propozycja integracji"
 
 #: ../analysers/analyser_merge_recycling_FR_bm.py:35
 #, python-brace-format
 msgid "{0} glass or food waste recycling update"
-msgstr ""
+msgstr "{0} recykling szkła lub odpadów spożywczych, aktualizacja"
 
 #: ../analysers/analyser_osmosis_highway_tunnel_bridge.py:172
 msgid ""
@@ -6264,6 +6315,7 @@ msgstr ""
 #: ../plugins/TagFix_Maxspeed.py:90
 msgid "Advisory or practical maxspeed exceeds legal speed limit"
 msgstr ""
+"Zalecana lub praktyczna prędkość maksymalna przekracza prawny limit prędkości"
 
 #: ../plugins/TagFix_MultipleTag2.py:33 ../plugins/TagFix_MultipleTag2.py:241
 #: ../plugins/TagFix_MultipleTag2.py:566 ../plugins/TagFix_MultipleTag2.py:752
