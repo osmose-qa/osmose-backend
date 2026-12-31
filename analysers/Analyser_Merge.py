@@ -36,6 +36,8 @@ import fnmatch
 import shutil
 import subprocess
 import pathlib
+import xml.etree.ElementTree as ET
+import urllib.parse
 from pyarrow import parquet
 from typing import Optional, Dict, Union, Callable, Any
 from collections import defaultdict
@@ -46,6 +48,7 @@ from modules import downloader
 from modules import PointInPolygon
 from modules import SourceVersion
 from modules import DictCursorUnicode
+from modules import Polygon
 from functools import reduce
 
 try:
@@ -615,6 +618,45 @@ class SourceIGN(Source):
             os.remove(archive)
         return gpkg
 
+class SourcePyGeoAPI(Source):
+    """OGC API Features"""
+    def __init__(self, url: str, collection: str, polygon_id: int, cql_filter: Optional[str] = None, properties: Optional[list[str]] = None, **kwargs: Any) -> None:
+        bbox = Polygon.Polygon(polygon_id).bboxes()[0]
+        self.collection_url = url.rstrip('/') + '/collections/' + collection
+        items_url = f"{self.collection_url}/items?f=json&limit=2000&bbox={','.join(map(str, bbox))}"
+        if cql_filter:
+            items_url += "&filter=" + urllib.parse.quote(cql_filter, safe="") + "&filter-lang=cql-text"
+        if properties:
+            items_url += "&properties=" + ",".join(map(urllib.parse.quote, properties))
+        super().__init__(fileUrl=items_url, **kwargs)
+
+    def fetch(self, _url: str, tmp_file: str, _date_string: Optional[str] = None) -> bool:
+        session = downloader.requests_retry_session()
+        url = self.fileUrl
+        with open(tmp_file, 'w', encoding='utf-8') as out:
+            out.write('{"type": "FeatureCollection", "features": [')
+            while url:
+                response = session.get(url)
+                response.raise_for_status()
+                data = response.json()
+                out.write(','.join(map(json.dumps, data['features'])))
+                url = next(map(lambda link: link['href'], filter(lambda link: link.get('rel') == 'next', data.get('links', []))), None)
+                out.write(',') if url else None
+            out.write(']}')
+        return True
+
+    def get_millesime(self) -> Optional[datetime.datetime]:
+        session = downloader.requests_retry_session()
+        response = session.get(self.collection_url)
+        response.raise_for_status()
+        metadata_url = next(map(lambda link: link['href'], filter(lambda link: link['rel'] == 'describedby' and link['type'] == 'application/xml', response.json()['links'])), None)
+        if metadata_url:
+            response = session.get(metadata_url)
+            response.raise_for_status()
+            date = ET.fromstring(response.content).findtext('.//{http://www.isotc211.org/2005/gmd}dateStamp/{http://www.isotc211.org/2005/gco}Date')
+            if date:
+                return datetime.datetime.strptime(date, '%Y-%m-%d')
+        return None
 
 class Parser:
     def __init__(self, srid: Optional[int] = None, source = None):

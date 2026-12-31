@@ -108,6 +108,20 @@ from .Analyser_Merge import SourceDataGouv
 ### SourceHttpLastModified
 Retrieve the `millesime` from the `Last-modified` HTTP header. Otherwise it is identical to `Source`.
 
+### SourcePyGeoAPI
+Fetch all items of an OGC API Features (pygeoapi) collection within a bounding box.
+
+```python
+from .Analyser_Merge import SourcePyGeoAPI, GeoJSON
+
+    GeoJSON(SourcePyGeoAPI(
+        'https://api-features.idee.es',
+        'crossing',
+        config.polygon_id,
+        attribution='Instituto Geográfico Nacional',
+    ))
+```
+
 ### Source
 Base class that can be used data sources not covered by specific classes.
 
