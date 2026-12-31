@@ -80,7 +80,7 @@ def get_cache_path(url, extra_cache_key: str = ''):
     file_name = hashlib.sha1((url+extra_cache_key).encode('utf-8')).hexdigest()
     return os.path.join(config.dir_cache, file_name)
 
-def update_cache(url, delay, extra_cache_key: str = '', fetch = http_query()):
+def update_cache(url: str, delay: int, fetch, extra_cache_key: str = ''):
     cache = get_cache_path(url, extra_cache_key)
     tmp_file = cache + ".tmp"
 
@@ -116,17 +116,17 @@ def update_cache(url, delay, extra_cache_key: str = '', fetch = http_query()):
 
     return cache
 
-def urlmtime(url, delay):
-    return os.stat(update_cache(url, delay)).st_mtime
+def urlmtime(url: str, delay: int, fetch):
+    return os.stat(update_cache(url, delay, fetch)).st_mtime
 
-def path(url, delay):
-    return update_cache(url, delay)
+def path(url: str, delay: int, fetch):
+    return update_cache(url, delay, fetch)
 
-def urlopen(url, delay, mode='r'):
-    return open(path(url, delay), mode)
+def urlopen(url, delay, fetch=http_query(), mode='r'):
+    return open(path(url, delay, fetch), mode)
 
-def urlread(url: str, delay: int):
-    return open(path(url, delay), encoding="utf-8").read()
+def urlread(url: str, delay: int, fetch=http_query()):
+    return open(path(url, delay, fetch), encoding="utf-8").read()
 
 def set_millesime(url: str, millesime: Optional[datetime]) -> None:
     with open(get_cache_path(url) + ".millesime", "w", encoding="utf-8") as millesime_file:
@@ -187,28 +187,28 @@ class Test(unittest.TestCase):
         self.check_content(content)
 
     def test_update_cache(self):
-        dst1 = update_cache(self.url, 0)
+        dst1 = update_cache(self.url, 0, http_query())
         assert dst1
         self.check_file_content(dst1)
         print("dest file='%s'" % dst1)
 
         # make sure that it is downloaded from server
         os.remove(dst1)
-        dst2 = update_cache(self.url, 0)
+        dst2 = update_cache(self.url, 0, http_query())
         assert dst2
         self.assertEqual(dst1, dst2)
         self.check_file_content(dst2)
         dst2_mtime = os.stat(dst2).st_mtime
 
         # check that file is not downloaded again with delay > 0
-        dst3 = update_cache(self.url, 2)
+        dst3 = update_cache(self.url, 2, http_query())
         assert dst3
         self.assertEqual(dst1, dst3)
         dst3_mtime = os.stat(dst3).st_mtime
         self.assertEqual(dst2_mtime, dst3_mtime)
 
         # check that file is downloaded again with delay = 0
-        dst4 = update_cache(self.url, 0)
+        dst4 = update_cache(self.url, 0, http_query())
         assert dst4
         self.assertEqual(dst1, dst4)
         dst4_mtime = os.stat(dst4).st_mtime
@@ -217,7 +217,7 @@ class Test(unittest.TestCase):
         # check that file is downloaded again with delay > 0
         old_time = dst4_mtime - 10*24*60*60 - 142
         os.utime(dst4, (old_time, old_time))
-        dst5 = update_cache(self.url, 5)
+        dst5 = update_cache(self.url, 5, http_query())
         assert dst5
         self.assertEqual(dst1, dst5)
         dst5_mtime = os.stat(dst5).st_mtime
@@ -227,10 +227,10 @@ class Test(unittest.TestCase):
 
     def test_update_cache_404(self):
         with self.assertRaises(requests.HTTPError):
-            update_cache(self.url_404, 0)
+            update_cache(self.url_404, 0, http_query())
 
     def test_urlmtime(self):
-        dst = urlmtime(self.url, 10)
+        dst = urlmtime(self.url, 10, http_query())
         assert dst
         exp_mtime = os.stat(update_cache(self.url, 100)).st_mtime
         self.assertEqual(dst, exp_mtime)

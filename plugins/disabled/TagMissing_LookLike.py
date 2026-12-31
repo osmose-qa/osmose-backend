@@ -18,8 +18,8 @@
 ###########################################################################
 
 from modules.OsmoseTranslation import T_
+from modules import downloader
 from plugins.Plugin import Plugin
-from modules.downloader import update_cache
 import os
 import sqlite3
 
@@ -83,7 +83,7 @@ class TagMissing_LookLike(Plugin):
         self.errors[2070] = self.def_class(item = 2070, level = 2, tags = ['tag', 'fix:chair'],
             title = T_('Missing tag by cooccurrence'))
 
-        bdd = update_cache("http://taginfo.openstreetmap.org/download/taginfo-db.db.bz2", 30, bz2_decompress=True)
+        bdd = downloader.update_cache("http://taginfo.openstreetmap.org/download/taginfo-db.db.bz2", 30, bz2_decompress=True)
 
         if not os.path.exists(bdd):
             self.info = {}

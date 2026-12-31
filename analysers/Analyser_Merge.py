@@ -374,7 +374,7 @@ class Source:
         if self.file:
             f = open(self.file, 'rb')
         elif self.fileUrl:
-            f = downloader.urlopen(self.fileUrl, self.fileUrlCache, mode='rb')
+            f = downloader.urlopen(self.fileUrl, self.fileUrlCache, fetch=self.fetch, mode='rb')
 
         z = zipfile.ZipFile(f, 'r')
         zipinfo = next(filter(lambda zipinfo: fnmatch.fnmatch(zipinfo.filename, self.zip), z.infolist()))
@@ -390,24 +390,27 @@ class Source:
                 date_time = self.zipFile().date_time
                 return int(time.mktime(date_time + (0, 0, -1))+.5)
             else:
-                return int(downloader.urlmtime(self.fileUrl, self.fileUrlCache)+.5)
+                return int(downloader.urlmtime(self.fileUrl, self.fileUrlCache, self.fetch)+.5)
 
     def path(self):
         if self.file:
             return self.file
         elif self.fileUrl:
             # Do nothing about ZIP
-            return downloader.path(self.fileUrl, self.fileUrlCache)
+            return downloader.path(self.fileUrl, self.fileUrlCache, self.fetch)
 
     def is_file(self):
         """True when the source content is directly readable as a file path (no intermediate stream)."""
         return not (self.zip or self.extract or self.bz2 or self.gzip) and (self.file is not None or self.fileUrl is not None)
 
+    def fetch(self, url: str, tmp_file: str, date_string: Optional[str] = None) -> bool:
+        return downloader.http_query()(url, tmp_file, date_string)
+
     def open(self, binary = False):
         if self.file:
             f = open(self.file, 'rb')
         elif self.fileUrl:
-            f = downloader.urlopen(self.fileUrl, self.fileUrlCache, mode='rb')
+            f = downloader.urlopen(self.fileUrl, self.fileUrlCache, self.fetch, mode='rb')
 
         info = self.zipFile()
         if info:
@@ -599,7 +602,7 @@ class SourceIGN(Source):
         if os.path.exists(gpkg) and (time.time() - delay*24*60*60) <= os.path.getmtime(gpkg):
             return gpkg
 
-        archive = downloader.path(fileUrl, delay)
+        archive = downloader.path(fileUrl, delay, self.fetch)
         tmp = gpkg + ".tmp"
         try:
             with open(tmp, "wb") as out:
