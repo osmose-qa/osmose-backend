@@ -19,7 +19,7 @@
 ###########################################################################
 
 from modules.OsmoseTranslation import T_
-from .Analyser_Merge import Analyser_Merge_Point, Source, SHP, Load_XY, Conflate, Select, Mapping
+from .Analyser_Merge import Analyser_Merge_Point, SourcePyGeoAPI, GeoJSON, Load_XY, Conflate, Select, Mapping
 
 
 class Analyser_Merge_Bridge_ES(Analyser_Merge_Point):
@@ -29,15 +29,16 @@ class Analyser_Merge_Bridge_ES(Analyser_Merge_Point):
             title = T_('Bridge not integrated'))
 
         self.init(
-            'http://centrodedescargas.cnig.es/CentroDescargas/buscar.do',
-            'Hidrografía',
-            SHP(Source(
-                attribution='Instituto Geográfico Nacional', millesime='2023-05-22',
-                fileUrl='https://centrodedescargas.cnig.es/CentroDescargas/descargaDir', post={'secuencialDescDir': self.secuencialDescDir(), 'aceptCodsLicsDD_0': '15'},
-                encoding='LATIN1'),
-                zip='hi_cruce_l_ES*.shp'),
-            Load_XY(('ST_X(ST_LineInterpolatePoint(ST_GeometryN(geom, 1), 0.5))',), ('ST_Y(ST_LineInterpolatePoint(ST_GeometryN(geom, 1), 0.5))',),
-                select = {'tipo_cruce': '26002'} ),  # Puente
+            'https://www.idee.es/csw-codsi-idee/srv/spa/catalog.search#/metadata/spaignHIDROGRAFIA_IGR',
+            'Hidrografía (Puentes)',
+            GeoJSON(SourcePyGeoAPI(
+                'https://api-features.idee.es',
+                'crossing',
+                config.polygon_id,
+                cql_filter="tipo_cruced='Puente'",
+                properties=['nombre'],
+                attribution='Instituto Geográfico Nacional')),
+            Load_XY('geom_x', 'geom_y'),
             Conflate(
                 select = Select(
                     types = ['ways'],
@@ -50,6 +51,3 @@ class Analyser_Merge_Bridge_ES(Analyser_Merge_Point):
                     static1 = {'bridge': 'yes'},
                     static2 = {'source': self.source},
                     text = lambda tags, fields: {'en': ', '.join(filter(lambda x: x and x != 'None', [fields['nombre']]))} )))
-
-    def secuencialDescDir(self):
-        return self.config.options['hydro_map'][self.config.options['hydro'][0]]
