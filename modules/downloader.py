@@ -24,7 +24,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from datetime import datetime
-from typing import Dict, Optional
+from typing import Optional
 from . import config
 
 
@@ -56,13 +56,6 @@ def request_get(url, headers={}, session=None):
     if not session:
         session = requests_retry_session()
     return session.get(url, headers=headers, stream=True)
-
-def request_post(data: Dict[str, str]):
-    def p(url, headers={}, session=None):
-        if not session:
-            session = requests_retry_session()
-        return session.post(url, headers=headers, data=data, stream=True)
-    return p
 
 
 def http_query(query=request_get):
@@ -123,23 +116,17 @@ def update_cache(url, delay, extra_cache_key: str = '', fetch = http_query()):
 
     return cache
 
-def urlmtime(url, delay, post: Optional[Dict[str, str]] = None):
-    if post:
-        return os.stat(update_cache(url, delay, extra_cache_key=str(post or ''), fetch = http_query(request_post(post)))).st_mtime
-    else:
-        return os.stat(update_cache(url, delay)).st_mtime
+def urlmtime(url, delay):
+    return os.stat(update_cache(url, delay)).st_mtime
 
-def path(url, delay, post: Optional[Dict[str, str]] = None):
-    if post:
-        return update_cache(url, delay, extra_cache_key=str(post or ''), fetch = http_query(request_post(post)))
-    else:
-        return update_cache(url, delay)
+def path(url, delay):
+    return update_cache(url, delay)
 
-def urlopen(url, delay, mode='r', post: Optional[Dict[str, str]] = None):
-    return open(path(url, delay, post), mode)
+def urlopen(url, delay, mode='r'):
+    return open(path(url, delay), mode)
 
-def urlread(url: str, delay: int, post: Optional[Dict[str, str]] = None):
-    return open(path(url, delay, post), encoding="utf-8").read()
+def urlread(url: str, delay: int):
+    return open(path(url, delay), encoding="utf-8").read()
 
 def set_millesime(url: str, millesime: Optional[datetime]) -> None:
     with open(get_cache_path(url) + ".millesime", "w", encoding="utf-8") as millesime_file:
@@ -148,8 +135,8 @@ def set_millesime(url: str, millesime: Optional[datetime]) -> None:
         else:
             millesime_file.write(str(int(datetime.timestamp(millesime))))
 
-def get_millesime(url: str, delay: int, post: Optional[Dict[str, str]] = None) -> Optional[datetime]:
-    cache_path = get_cache_path(url, str(post or ''))
+def get_millesime(url: str, delay: int) -> Optional[datetime]:
+    cache_path = get_cache_path(url)
     millesime_path = cache_path + ".millesime"
     try:
         # Synchronize Millesime file expiration with main cache file

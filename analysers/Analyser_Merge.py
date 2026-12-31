@@ -327,7 +327,7 @@ WHERE
 """
 
 class Source:
-    def __init__(self, attribution = None, millesime = None, encoding = "utf-8", file = None, fileUrl = None, post: Optional[Dict[str, str]] = None, fileUrlCache = 30, zip = None, extract = None, bz2 = False, gzip = False, filter = None):
+    def __init__(self, attribution = None, millesime = None, encoding = "utf-8", file = None, fileUrl = None, fileUrlCache = 30, zip = None, extract = None, bz2 = False, gzip = False, filter = None):
         """
         Describe the source file.
         @param attribution: Author of the data, for the OSM source tag
@@ -336,7 +336,6 @@ class Source:
         @param file: file name in storage
         @param urlFile: remote URL of source file
         @param fileUrlCache: days for file in cache
-        @param post: post key-value to the URL to get the file to download
         @param zip: extract a file from zip. Unix filename pattern matching.
         @param extract: extract file from any archive format
         @param gzip: uncompress from bz2
@@ -348,7 +347,6 @@ class Source:
         self.encoding = encoding
         self.file = file
         self.fileUrl = fileUrl
-        self.post = post
         self.fileUrlCache = fileUrlCache
         self.zip = zip
         self.extract = extract
@@ -376,7 +374,7 @@ class Source:
         if self.file:
             f = open(self.file, 'rb')
         elif self.fileUrl:
-            f = downloader.urlopen(self.fileUrl, self.fileUrlCache, mode='rb', post=self.post)
+            f = downloader.urlopen(self.fileUrl, self.fileUrlCache, mode='rb')
 
         z = zipfile.ZipFile(f, 'r')
         zipinfo = next(filter(lambda zipinfo: fnmatch.fnmatch(zipinfo.filename, self.zip), z.infolist()))
@@ -392,14 +390,14 @@ class Source:
                 date_time = self.zipFile().date_time
                 return int(time.mktime(date_time + (0, 0, -1))+.5)
             else:
-                return int(downloader.urlmtime(self.fileUrl, self.fileUrlCache, self.post)+.5)
+                return int(downloader.urlmtime(self.fileUrl, self.fileUrlCache)+.5)
 
     def path(self):
         if self.file:
             return self.file
         elif self.fileUrl:
             # Do nothing about ZIP
-            return downloader.path(self.fileUrl, self.fileUrlCache, post=self.post)
+            return downloader.path(self.fileUrl, self.fileUrlCache)
 
     def is_file(self):
         """True when the source content is directly readable as a file path (no intermediate stream)."""
@@ -409,7 +407,7 @@ class Source:
         if self.file:
             f = open(self.file, 'rb')
         elif self.fileUrl:
-            f = downloader.urlopen(self.fileUrl, self.fileUrlCache, mode='rb', post=self.post)
+            f = downloader.urlopen(self.fileUrl, self.fileUrlCache, mode='rb')
 
         info = self.zipFile()
         if info:
@@ -445,7 +443,7 @@ class Source:
 
     def _get_millesime(self) -> Optional[str]:
         if not self.millesime and self.fileUrl:
-            cached_millesime = downloader.get_millesime(self.fileUrl, self.fileUrlCache, self.post)
+            cached_millesime = downloader.get_millesime(self.fileUrl, self.fileUrlCache)
             if cached_millesime:
                 self.millesime = cached_millesime
             else:
