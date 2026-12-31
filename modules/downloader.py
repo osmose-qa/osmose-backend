@@ -55,6 +55,11 @@ def requests_retry_session(retries=3, backoff_factor=1, status_forcelist=DEFAULT
 def request_get(url, headers={}, session=None):
     if not session:
         session = requests_retry_session()
+    return session.get(url, headers=headers, stream=False)
+
+def request_get_stream(url, headers={}, session=None):
+    if not session:
+        session = requests_retry_session()
     return session.get(url, headers=headers, stream=True)
 
 
@@ -232,7 +237,7 @@ class Test(unittest.TestCase):
     def test_urlmtime(self):
         dst = urlmtime(self.url, 10, http_query())
         assert dst
-        exp_mtime = os.stat(update_cache(self.url, 100)).st_mtime
+        exp_mtime = os.stat(update_cache(self.url, 100, http_query())).st_mtime
         self.assertEqual(dst, exp_mtime)
 
     def test_urlopen(self):
@@ -245,7 +250,7 @@ class Test(unittest.TestCase):
         assert dst
         self.assertIsInstance(dst, str)
         self.check_content(dst)
-        exp_content = open(update_cache(self.url, 100), encoding="utf-8").read()
+        exp_content = open(update_cache(self.url, 100, http_query()), encoding="utf-8").read()
         self.assertEqual(dst, exp_content, "urlread doesn't give expected result")
 
     def test_urlread_fr(self):
@@ -253,5 +258,5 @@ class Test(unittest.TestCase):
         assert dst
         self.assertIsInstance(dst, str)
         self.check_content(dst)
-        exp_content = open(update_cache(self.url_fr, 100), encoding="utf-8").read()
+        exp_content = open(update_cache(self.url_fr, 100, http_query()), encoding="utf-8").read()
         self.assertEqual(dst, exp_content, "urlread doesn't give expected result")

@@ -615,6 +615,7 @@ class SourceIGN(Source):
             os.remove(archive)
         return gpkg
 
+
 class Parser:
     def __init__(self, srid: Optional[int] = None, source = None):
         """

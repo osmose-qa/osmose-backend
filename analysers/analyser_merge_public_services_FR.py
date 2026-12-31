@@ -169,7 +169,7 @@ class Public_Services_Source(Source):
         return open(downloader.update_cache('parse://' + self.source.fileUrl, 15, fetch=self.fetch))
 
     def fetch(self, url, tmp_file, date_string=None):
-        dataset_dl = downloader.request_get(self.source.fileUrl)
+        dataset_dl = downloader.request_get_stream(self.source.fileUrl)
         with tarfile.open(fileobj=BytesIO(dataset_dl.raw.read())) as archive:
             for content in archive.getmembers():
                 if content.name.endswith("data.gouv_local.json"):
