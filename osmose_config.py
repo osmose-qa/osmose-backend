@@ -1851,8 +1851,15 @@ at_state("vorarlberg", 74942, "AT-8")
 
 es_prov = gen_country('europe', 'spain', download_repo=OSMFR, language='es', municipality_ref='ine:municipio', local_cuisines=['spanish'],
     phone_code='34', phone_len=9, phone_len_short=[3, 4, 5], phone_international='00', include=[
-    'merge_road_ES',
     'merge_bridge_ES',
+    'merge_cableway_ES',
+    'merge_ford_ES',
+    'merge_fuel_ES',
+    'merge_helipad_ES',
+    'merge_port_ES',
+    'merge_railway_railstation_ES',
+    'merge_road_ES',
+    'merge_water_waterfall_ES',
 ])
 
 es_prov('andalucia/almeria', 348997, 'ES-AL', proj=32629)
